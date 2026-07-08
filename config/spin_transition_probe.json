@@ -1,0 +1,47 @@
+{
+  "name": "spin_transition_probe",
+  "description": "Ackermann-to-spin and spin-to-Ackermann transition probe for delay-compensation tuning.",
+  "cmd_vel_topic": "/cmd_vel",
+  "odom_topic": "/motor_driver_node/odom",
+  "rtf_topic": "/rtf",
+  "rate_hz": 25.0,
+  "settle_sec": 1.0,
+  "steps": [
+    {
+      "label": "straight_before_spin",
+      "duration": 3.0,
+      "linear_x": 0.25,
+      "angular_z": 0.0
+    },
+    {
+      "label": "spin_left_transition",
+      "duration": 3.0,
+      "linear_x": 0.0,
+      "angular_z": 0.45
+    },
+    {
+      "label": "ackermann_recover_left",
+      "duration": 3.0,
+      "linear_x": 0.25,
+      "angular_z": 0.20
+    },
+    {
+      "label": "spin_right_transition",
+      "duration": 3.0,
+      "linear_x": 0.0,
+      "angular_z": -0.45
+    },
+    {
+      "label": "straight_recover",
+      "duration": 3.0,
+      "linear_x": 0.25,
+      "angular_z": 0.0
+    },
+    {
+      "label": "stop_final",
+      "duration": 2.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0
+    }
+  ]
+}

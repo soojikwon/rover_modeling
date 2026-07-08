@@ -1,0 +1,80 @@
+{
+  "before_variant": "current_mpc_closed_loop_flat_grid",
+  "after_variant": "candidate_mpc_closed_loop_flat_grid",
+  "before_run_count": 5,
+  "after_run_count": 5,
+  "metrics": {
+    "final_displacement_m": {
+      "before": 0.591645,
+      "after": 0.0,
+      "delta": -0.591645,
+      "percent_change": -100.0,
+      "improvement": null,
+      "improvement_percent": null,
+      "verdict": "reference"
+    },
+    "final_yaw_delta_rad": {
+      "before": -0.075787,
+      "after": 0.0,
+      "delta": 0.075787,
+      "percent_change": 100.0,
+      "improvement": null,
+      "improvement_percent": null,
+      "verdict": "reference"
+    },
+    "max_stop_drift_m": {
+      "before": 0.0,
+      "after": 0.0,
+      "delta": 0.0,
+      "percent_change": null,
+      "improvement": 0.0,
+      "improvement_percent": null,
+      "verdict": "unchanged"
+    },
+    "max_stop_yaw_drift_rad": {
+      "before": 0.0,
+      "after": 0.0,
+      "delta": 0.0,
+      "percent_change": null,
+      "improvement": 0.0,
+      "improvement_percent": null,
+      "verdict": "unchanged"
+    },
+    "mean_abs_vx_error_mps": {
+      "before": 0.002229,
+      "after": 0.144382,
+      "delta": 0.142153,
+      "percent_change": 6377.434,
+      "improvement": -0.142153,
+      "improvement_percent": -6377.434,
+      "verdict": "regressed"
+    },
+    "median_vx_gain": {
+      "before": 1.010116,
+      "after": -0.001554,
+      "delta": -1.01167,
+      "percent_change": -100.154,
+      "improvement": -0.991438,
+      "improvement_percent": -9800.692,
+      "verdict": "regressed"
+    },
+    "total_stop_drift_m": {
+      "before": 0.0,
+      "after": 0.0,
+      "delta": 0.0,
+      "percent_change": null,
+      "improvement": 0.0,
+      "improvement_percent": null,
+      "verdict": "unchanged"
+    },
+    "final_delta_radius_m": {
+      "before": 0.025583,
+      "after": 0.0,
+      "delta": -0.025583,
+      "percent_change": -100.0,
+      "improvement": 0.025583,
+      "improvement_percent": 100.0,
+      "verdict": "improved"
+    }
+  }
+}

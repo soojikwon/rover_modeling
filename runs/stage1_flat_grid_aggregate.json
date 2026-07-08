@@ -1,0 +1,357 @@
+{
+  "criteria": {
+    "min_clean_runs": 5,
+    "accepted_quality_flags": "none",
+    "gain_candidate": "CV <= 0.15, IQR <= 0.15, and median in [0.0, 1.5]",
+    "delay_candidate": "IQR <= 0.5 sec and CV <= 0.35, or at least 4 of 5 samples within 0.4 sec of median",
+    "time_constant_candidate": "IQR <= 0.25 sec and range <= 0.5 sec"
+  },
+  "accepted_runs": [
+    {
+      "run_id": "20260706_062604_flat_grid_characterization",
+      "analysis_path": "/home/soojik/isaacsim/rover_test_harness/runs/20260706_062604_flat_grid_characterization/analysis.json",
+      "profile": "flat_grid_characterization"
+    },
+    {
+      "run_id": "20260706_064311_flat_grid_characterization",
+      "analysis_path": "/home/soojik/isaacsim/rover_test_harness/runs/20260706_064311_flat_grid_characterization/analysis.json",
+      "profile": "flat_grid_characterization"
+    },
+    {
+      "run_id": "20260706_064457_flat_grid_characterization",
+      "analysis_path": "/home/soojik/isaacsim/rover_test_harness/runs/20260706_064457_flat_grid_characterization/analysis.json",
+      "profile": "flat_grid_characterization"
+    },
+    {
+      "run_id": "20260706_064922_flat_grid_characterization",
+      "analysis_path": "/home/soojik/isaacsim/rover_test_harness/runs/20260706_064922_flat_grid_characterization/analysis.json",
+      "profile": "flat_grid_characterization"
+    },
+    {
+      "run_id": "20260706_065110_flat_grid_characterization",
+      "analysis_path": "/home/soojik/isaacsim/rover_test_harness/runs/20260706_065110_flat_grid_characterization/analysis.json",
+      "profile": "flat_grid_characterization"
+    }
+  ],
+  "rejected_runs": [
+    {
+      "run_id": "20260706_061622_flat_grid_characterization",
+      "analysis_path": "/home/soojik/isaacsim/rover_test_harness/runs/20260706_061622_flat_grid_characterization/analysis.json",
+      "profile": "flat_grid_characterization",
+      "quality_flags": [
+        "odom_stamp_regression",
+        "odom_pose_jump"
+      ],
+      "reject_reason": "quality_flags"
+    },
+    {
+      "run_id": "20260706_064614_flat_grid_characterization",
+      "analysis_path": "/home/soojik/isaacsim/rover_test_harness/runs/20260706_064614_flat_grid_characterization/analysis.json",
+      "profile": "flat_grid_characterization",
+      "quality_flags": [
+        "odom_stamp_regression",
+        "odom_pose_jump"
+      ],
+      "reject_reason": "quality_flags"
+    },
+    {
+      "run_id": "20260706_064731_flat_grid_characterization",
+      "analysis_path": "/home/soojik/isaacsim/rover_test_harness/runs/20260706_064731_flat_grid_characterization/analysis.json",
+      "profile": "flat_grid_characterization",
+      "quality_flags": [
+        "odom_stamp_regression",
+        "odom_pose_jump"
+      ],
+      "reject_reason": "quality_flags"
+    }
+  ],
+  "metrics": {
+    "vx_command_delay_sec": {
+      "count": 5,
+      "values": [
+        2.174493,
+        2.090293,
+        1.970165,
+        2.169073,
+        0.723601
+      ],
+      "median": 2.090293,
+      "mean": 1.825525,
+      "stdev": 0.621503,
+      "min": 0.723601,
+      "max": 2.174493,
+      "q1": 1.970165,
+      "q3": 2.169073,
+      "iqr": 0.198908,
+      "cv": 0.297328,
+      "support_within_0_4": 4,
+      "support_within_0_15": 4,
+      "decision": "promote_candidate",
+      "decision_reason": "delay IQR <= 0.5 sec and CV/support/range is acceptable"
+    },
+    "vx_time_constant_sec": {
+      "count": 5,
+      "values": [
+        0.240514,
+        0.240972,
+        0.120629,
+        0.120903,
+        1.024982
+      ],
+      "median": 0.240514,
+      "mean": 0.3496,
+      "stdev": 0.382286,
+      "min": 0.120629,
+      "max": 1.024982,
+      "q1": 0.120903,
+      "q3": 0.240972,
+      "iqr": 0.120069,
+      "cv": 1.589455,
+      "support_within_0_4": 4,
+      "support_within_0_15": 4,
+      "decision": "needs_more_data",
+      "decision_reason": "time-constant spread is above stability threshold"
+    },
+    "wz_command_delay_sec": {
+      "count": 5,
+      "values": [
+        2.168307,
+        2.129401,
+        1.889841,
+        0.563057,
+        2.021572
+      ],
+      "median": 2.021572,
+      "mean": 1.754436,
+      "stdev": 0.674716,
+      "min": 0.563057,
+      "max": 2.168307,
+      "q1": 1.889841,
+      "q3": 2.129401,
+      "iqr": 0.23956,
+      "cv": 0.333758,
+      "support_within_0_4": 4,
+      "support_within_0_15": 4,
+      "decision": "promote_candidate",
+      "decision_reason": "delay IQR <= 0.5 sec and CV/support/range is acceptable"
+    },
+    "wz_time_constant_sec": {
+      "count": 5,
+      "values": [
+        0.12054,
+        0.240953,
+        0.041534,
+        0.0,
+        0.241118
+      ],
+      "median": 0.12054,
+      "mean": 0.128829,
+      "stdev": 0.111205,
+      "min": 0.0,
+      "max": 0.241118,
+      "q1": 0.041534,
+      "q3": 0.240953,
+      "iqr": 0.199419,
+      "cv": 0.922561,
+      "support_within_0_4": 5,
+      "support_within_0_15": 5,
+      "decision": "promote_candidate",
+      "decision_reason": "time-constant IQR <= 0.25 sec and range <= 0.5 sec"
+    },
+    "steady_vx_gain": {
+      "count": 5,
+      "values": [
+        0.904912,
+        0.958567,
+        0.974557,
+        0.933798,
+        0.844108
+      ],
+      "median": 0.933798,
+      "mean": 0.923188,
+      "stdev": 0.051456,
+      "min": 0.844108,
+      "max": 0.974557,
+      "q1": 0.904912,
+      "q3": 0.958567,
+      "iqr": 0.053655,
+      "cv": 0.055103,
+      "support_within_0_4": 5,
+      "support_within_0_15": 5,
+      "decision": "promote_candidate",
+      "decision_reason": "gain CV <= 0.15 and IQR <= 0.15"
+    },
+    "steady_wz_gain": {
+      "count": 5,
+      "values": [
+        0.61962,
+        0.71116,
+        0.660665,
+        0.567882,
+        0.623889
+      ],
+      "median": 0.623889,
+      "mean": 0.636643,
+      "stdev": 0.053175,
+      "min": 0.567882,
+      "max": 0.71116,
+      "q1": 0.61962,
+      "q3": 0.660665,
+      "iqr": 0.041045,
+      "cv": 0.085232,
+      "support_within_0_4": 5,
+      "support_within_0_15": 5,
+      "decision": "promote_candidate",
+      "decision_reason": "gain CV <= 0.15 and IQR <= 0.15"
+    }
+  },
+  "transition_metrics": {
+    "ackermann_to_spin": {
+      "count": 5,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median": 0.0,
+      "mean": 0.0,
+      "stdev": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "cv": null,
+      "support_within_0_4": 5,
+      "support_within_0_15": 5,
+      "decision": "promote_candidate",
+      "decision_reason": "delay IQR <= 0.5 sec and CV/support/range is acceptable"
+    },
+    "ackermann_to_stop": {
+      "count": 4,
+      "values": [
+        2.30101,
+        2.129401,
+        0.843116,
+        0.482126
+      ],
+      "median": 1.486258,
+      "mean": 1.438913,
+      "stdev": 0.911117,
+      "min": 0.482126,
+      "max": 2.30101,
+      "q1": 0.752868,
+      "q3": 2.172303,
+      "iqr": 1.419435,
+      "cv": 0.613027,
+      "support_within_0_4": 0,
+      "support_within_0_15": 0,
+      "decision": "insufficient_runs",
+      "decision_reason": "clean run count is below 5"
+    },
+    "spin_to_ackermann": {
+      "count": 5,
+      "values": [
+        0.522312,
+        1.165445,
+        1.147016,
+        0.302445,
+        0.915931
+      ],
+      "median": 0.915931,
+      "mean": 0.81063,
+      "stdev": 0.384551,
+      "min": 0.302445,
+      "max": 1.165445,
+      "q1": 0.522312,
+      "q3": 1.147016,
+      "iqr": 0.624704,
+      "cv": 0.419847,
+      "support_within_0_4": 4,
+      "support_within_0_15": 1,
+      "decision": "needs_more_data",
+      "decision_reason": "delay spread is above stability threshold"
+    },
+    "spin_to_stop": {
+      "count": 5,
+      "values": [
+        2.168307,
+        2.130254,
+        2.291256,
+        2.289374,
+        2.331794
+      ],
+      "median": 2.289374,
+      "mean": 2.242197,
+      "stdev": 0.087537,
+      "min": 2.130254,
+      "max": 2.331794,
+      "q1": 2.168307,
+      "q3": 2.291256,
+      "iqr": 0.122949,
+      "cv": 0.038236,
+      "support_within_0_4": 5,
+      "support_within_0_15": 4,
+      "decision": "promote_candidate",
+      "decision_reason": "delay IQR <= 0.5 sec and CV/support/range is acceptable"
+    },
+    "stop_to_spin": {
+      "count": 5,
+      "values": [
+        2.189272,
+        2.089398,
+        2.010531,
+        2.310957,
+        2.352974
+      ],
+      "median": 2.189272,
+      "mean": 2.190626,
+      "stdev": 0.144499,
+      "min": 2.010531,
+      "max": 2.352974,
+      "q1": 2.089398,
+      "q3": 2.310957,
+      "iqr": 0.221559,
+      "cv": 0.066003,
+      "support_within_0_4": 5,
+      "support_within_0_15": 3,
+      "decision": "promote_candidate",
+      "decision_reason": "delay IQR <= 0.5 sec and CV/support/range is acceptable"
+    },
+    "stop_to_stop": {
+      "count": 3,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median": 0.0,
+      "mean": 0.0,
+      "stdev": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "cv": null,
+      "support_within_0_4": 3,
+      "support_within_0_15": 3,
+      "decision": "insufficient_runs",
+      "decision_reason": "clean run count is below 5"
+    }
+  },
+  "promoted_parameter_candidates": {
+    "vx_command_delay_sec": 2.090293,
+    "wz_command_delay_sec": 2.021572,
+    "wz_time_constant_sec": 0.12054,
+    "steady_vx_gain": 0.933798,
+    "steady_wz_gain": 0.623889,
+    "transition_wz_delay_by_mode_sec": {
+      "ackermann_to_spin": 0.0,
+      "spin_to_stop": 2.289374,
+      "stop_to_spin": 2.189272
+    }
+  }
+}

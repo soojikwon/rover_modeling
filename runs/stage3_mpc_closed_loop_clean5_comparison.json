@@ -1,0 +1,89 @@
+{
+  "before_variant": "current_mpc_closed_loop_flat_grid_clean5",
+  "after_variant": "candidate_mpc_closed_loop_flat_grid_clean5",
+  "before_run_count": 5,
+  "after_run_count": 5,
+  "metrics": {
+    "final_displacement_m": {
+      "before": 0.591645,
+      "after": 0.693612,
+      "delta": 0.101967,
+      "percent_change": 17.234,
+      "improvement": null,
+      "improvement_percent": null,
+      "verdict": "reference"
+    },
+    "final_yaw_delta_rad": {
+      "before": -0.075787,
+      "after": -0.099738,
+      "delta": -0.023951,
+      "percent_change": -31.603,
+      "improvement": null,
+      "improvement_percent": null,
+      "verdict": "reference"
+    },
+    "mean_abs_vx_error_mps": {
+      "before": 0.004026,
+      "after": 0.005977,
+      "delta": 0.001951,
+      "percent_change": 48.46,
+      "improvement": -0.001951,
+      "improvement_percent": -48.46,
+      "verdict": "regressed"
+    },
+    "mean_abs_wz_error_radps": {
+      "before": 0.127065,
+      "after": 0.063278,
+      "delta": -0.063787,
+      "percent_change": -50.2,
+      "improvement": 0.063787,
+      "improvement_percent": 50.2,
+      "verdict": "improved"
+    },
+    "median_vx_gain": {
+      "before": 1.010116,
+      "after": 0.977936,
+      "delta": -0.03218,
+      "percent_change": -3.186,
+      "improvement": -0.011948,
+      "improvement_percent": -118.11,
+      "verdict": "regressed"
+    },
+    "median_wz_gain": {
+      "before": 4.861336,
+      "after": 2.699514,
+      "delta": -2.161822,
+      "percent_change": -44.47,
+      "improvement": 2.161822,
+      "improvement_percent": 55.986,
+      "verdict": "improved"
+    },
+    "path_length_m": {
+      "before": 0.591966,
+      "after": 0.69414,
+      "delta": 0.102174,
+      "percent_change": 17.26,
+      "improvement": null,
+      "improvement_percent": null,
+      "verdict": "reference"
+    },
+    "total_stop_drift_m": {
+      "before": 0.0,
+      "after": 0.0,
+      "delta": 0.0,
+      "percent_change": null,
+      "improvement": 0.0,
+      "improvement_percent": null,
+      "verdict": "unchanged"
+    },
+    "final_delta_radius_m": {
+      "before": 0.044319,
+      "after": 0.044896,
+      "delta": 0.000577,
+      "percent_change": 1.302,
+      "improvement": -0.000577,
+      "improvement_percent": -1.302,
+      "verdict": "regressed"
+    }
+  }
+}

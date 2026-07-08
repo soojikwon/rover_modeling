@@ -1,0 +1,324 @@
+{
+  "variant": "candidate_mpc_closed_loop_flat_grid",
+  "telemetry_files": [
+    "rover_test_harness/runs/20260708_044313_mpc_closed_loop_candidate/telemetry.csv",
+    "rover_test_harness/runs/20260708_044444_mpc_closed_loop_candidate/telemetry.csv",
+    "rover_test_harness/runs/20260708_044620_mpc_closed_loop_candidate/telemetry.csv",
+    "rover_test_harness/runs/20260708_044754_mpc_closed_loop_candidate/telemetry.csv",
+    "rover_test_harness/runs/20260708_044931_mpc_closed_loop_candidate/telemetry.csv"
+  ],
+  "aggregate": {
+    "run_count": 5,
+    "metrics": {
+      "final_displacement_m": {
+        "count": 2,
+        "median": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0,
+        "cv": null
+      },
+      "final_yaw_delta_rad": {
+        "count": 2,
+        "median": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0,
+        "cv": null
+      },
+      "path_length_m": {
+        "count": 0
+      },
+      "median_vx_gain": {
+        "count": 1,
+        "median": -0.001554,
+        "mean": -0.001554,
+        "min": -0.001554,
+        "max": -0.001554,
+        "stdev": 0.0,
+        "cv": 0.0
+      },
+      "median_wz_gain": {
+        "count": 0
+      },
+      "mean_abs_vx_error_mps": {
+        "count": 1,
+        "median": 0.144382,
+        "mean": 0.144382,
+        "min": 0.144382,
+        "max": 0.144382,
+        "stdev": 0.0,
+        "cv": 0.0
+      },
+      "mean_abs_wz_error_radps": {
+        "count": 0
+      },
+      "total_stop_drift_m": {
+        "count": 5,
+        "median": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0,
+        "cv": null
+      },
+      "max_stop_drift_m": {
+        "count": 4,
+        "median": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0,
+        "cv": null
+      },
+      "max_stop_yaw_drift_rad": {
+        "count": 4,
+        "median": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0,
+        "cv": null
+      },
+      "final_stop_tail_abs_vx_mps": {
+        "count": 1,
+        "median": 0.000224,
+        "mean": 0.000224,
+        "min": 0.000224,
+        "max": 0.000224,
+        "stdev": 0.0,
+        "cv": 0.0
+      },
+      "final_stop_tail_abs_wz_radps": {
+        "count": 1,
+        "median": 4e-06,
+        "mean": 4e-06,
+        "min": 4e-06,
+        "max": 4e-06,
+        "stdev": 0.0,
+        "cv": 0.0
+      }
+    },
+    "repeatability": {
+      "final_delta_center_x_m": 0.0,
+      "final_delta_center_y_m": 0.0,
+      "final_delta_radius_m": {
+        "count": 2,
+        "median": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0,
+        "cv": null
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "20260708_044313_mpc_closed_loop_candidate",
+      "telemetry": "rover_test_harness/runs/20260708_044313_mpc_closed_loop_candidate/telemetry.csv",
+      "sample_count": 297,
+      "duration_sec": 11.959984,
+      "final_pose": null,
+      "final_delta": null,
+      "final_displacement_m": null,
+      "final_yaw_delta_rad": null,
+      "path_length_m": null,
+      "median_vx_gain": null,
+      "median_wz_gain": null,
+      "mean_abs_vx_error_mps": null,
+      "mean_abs_wz_error_radps": null,
+      "total_stop_drift_m": 0.0,
+      "max_stop_drift_m": 0.0,
+      "max_stop_yaw_drift_rad": 0.0,
+      "final_stop_tail_abs_vx_mps": null,
+      "final_stop_tail_abs_wz_radps": null,
+      "phases": [
+        {
+          "label": "mpc_closed_loop",
+          "mode": "stop",
+          "duration_sec": 11.959984,
+          "cmd_vx": 0.0,
+          "cmd_wz": 0.0,
+          "steady_vx_mps": null,
+          "steady_wz_radps": null,
+          "displacement_m": null,
+          "yaw_delta_rad": null,
+          "path_length_m": null,
+          "stop_drift_m": null,
+          "stop_abs_yaw_drift_rad": null,
+          "tail_abs_vx_mps": null,
+          "tail_abs_wz_radps": null
+        }
+      ]
+    },
+    {
+      "run_id": "20260708_044444_mpc_closed_loop_candidate",
+      "telemetry": "rover_test_harness/runs/20260708_044444_mpc_closed_loop_candidate/telemetry.csv",
+      "sample_count": 300,
+      "duration_sec": 11.96028,
+      "final_pose": null,
+      "final_delta": null,
+      "final_displacement_m": null,
+      "final_yaw_delta_rad": null,
+      "path_length_m": null,
+      "median_vx_gain": null,
+      "median_wz_gain": null,
+      "mean_abs_vx_error_mps": null,
+      "mean_abs_wz_error_radps": null,
+      "total_stop_drift_m": 0.0,
+      "max_stop_drift_m": 0.0,
+      "max_stop_yaw_drift_rad": 0.0,
+      "final_stop_tail_abs_vx_mps": null,
+      "final_stop_tail_abs_wz_radps": null,
+      "phases": [
+        {
+          "label": "mpc_closed_loop",
+          "mode": "stop",
+          "duration_sec": 11.96028,
+          "cmd_vx": 0.0,
+          "cmd_wz": 0.0,
+          "steady_vx_mps": null,
+          "steady_wz_radps": null,
+          "displacement_m": null,
+          "yaw_delta_rad": null,
+          "path_length_m": null,
+          "stop_drift_m": null,
+          "stop_abs_yaw_drift_rad": null,
+          "tail_abs_vx_mps": null,
+          "tail_abs_wz_radps": null
+        }
+      ]
+    },
+    {
+      "run_id": "20260708_044620_mpc_closed_loop_candidate",
+      "telemetry": "rover_test_harness/runs/20260708_044620_mpc_closed_loop_candidate/telemetry.csv",
+      "sample_count": 300,
+      "duration_sec": 11.96008,
+      "final_pose": null,
+      "final_delta": null,
+      "final_displacement_m": null,
+      "final_yaw_delta_rad": null,
+      "path_length_m": null,
+      "median_vx_gain": null,
+      "median_wz_gain": null,
+      "mean_abs_vx_error_mps": null,
+      "mean_abs_wz_error_radps": null,
+      "total_stop_drift_m": 0.0,
+      "max_stop_drift_m": 0.0,
+      "max_stop_yaw_drift_rad": 0.0,
+      "final_stop_tail_abs_vx_mps": null,
+      "final_stop_tail_abs_wz_radps": null,
+      "phases": [
+        {
+          "label": "mpc_closed_loop",
+          "mode": "stop",
+          "duration_sec": 11.96008,
+          "cmd_vx": 0.0,
+          "cmd_wz": 0.0,
+          "steady_vx_mps": null,
+          "steady_wz_radps": null,
+          "displacement_m": null,
+          "yaw_delta_rad": null,
+          "path_length_m": null,
+          "stop_drift_m": null,
+          "stop_abs_yaw_drift_rad": null,
+          "tail_abs_vx_mps": null,
+          "tail_abs_wz_radps": null
+        }
+      ]
+    },
+    {
+      "run_id": "20260708_044754_mpc_closed_loop_candidate",
+      "telemetry": "rover_test_harness/runs/20260708_044754_mpc_closed_loop_candidate/telemetry.csv",
+      "sample_count": 300,
+      "duration_sec": 11.960711,
+      "final_pose": {
+        "x": -4e-06,
+        "y": 0.0,
+        "yaw": -0.0
+      },
+      "final_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "final_displacement_m": 0.0,
+      "final_yaw_delta_rad": 0.0,
+      "path_length_m": null,
+      "median_vx_gain": -0.001554,
+      "median_wz_gain": null,
+      "mean_abs_vx_error_mps": 0.144382,
+      "mean_abs_wz_error_radps": null,
+      "total_stop_drift_m": 0,
+      "max_stop_drift_m": null,
+      "max_stop_yaw_drift_rad": null,
+      "final_stop_tail_abs_vx_mps": null,
+      "final_stop_tail_abs_wz_radps": null,
+      "phases": [
+        {
+          "label": "mpc_closed_loop",
+          "mode": "straight",
+          "duration_sec": 11.960711,
+          "cmd_vx": 0.144158,
+          "cmd_wz": 0.02151,
+          "steady_vx_mps": -0.000224,
+          "steady_wz_radps": -4e-06,
+          "displacement_m": null,
+          "yaw_delta_rad": null,
+          "path_length_m": null,
+          "vx_gain": -0.001554,
+          "vx_abs_error_mps": 0.144382
+        }
+      ]
+    },
+    {
+      "run_id": "20260708_044931_mpc_closed_loop_candidate",
+      "telemetry": "rover_test_harness/runs/20260708_044931_mpc_closed_loop_candidate/telemetry.csv",
+      "sample_count": 300,
+      "duration_sec": 11.960173,
+      "final_pose": {
+        "x": -4e-06,
+        "y": 0.0,
+        "yaw": -0.0
+      },
+      "final_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "final_displacement_m": 0.0,
+      "final_yaw_delta_rad": 0.0,
+      "path_length_m": null,
+      "median_vx_gain": null,
+      "median_wz_gain": null,
+      "mean_abs_vx_error_mps": null,
+      "mean_abs_wz_error_radps": null,
+      "total_stop_drift_m": 0.0,
+      "max_stop_drift_m": 0.0,
+      "max_stop_yaw_drift_rad": 0.0,
+      "final_stop_tail_abs_vx_mps": 0.000224,
+      "final_stop_tail_abs_wz_radps": 4e-06,
+      "phases": [
+        {
+          "label": "mpc_closed_loop",
+          "mode": "stop",
+          "duration_sec": 11.960173,
+          "cmd_vx": 0.0,
+          "cmd_wz": 0.0,
+          "steady_vx_mps": -0.000224,
+          "steady_wz_radps": -4e-06,
+          "displacement_m": null,
+          "yaw_delta_rad": null,
+          "path_length_m": null,
+          "stop_drift_m": null,
+          "stop_abs_yaw_drift_rad": null,
+          "tail_abs_vx_mps": 0.000224,
+          "tail_abs_wz_radps": 4e-06
+        }
+      ]
+    }
+  ]
+}

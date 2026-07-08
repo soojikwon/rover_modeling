@@ -1,0 +1,41 @@
+{
+  "name": "manual_smoke",
+  "description": "Basic GUI smoke test: straight, gentle Ackermann turn, stop, spin, stop.",
+  "cmd_vel_topic": "/cmd_vel",
+  "odom_topic": "/motor_driver_node/odom",
+  "rtf_topic": "/rtf",
+  "rate_hz": 20.0,
+  "settle_sec": 1.0,
+  "steps": [
+    {
+      "label": "straight_slow",
+      "duration": 5.0,
+      "linear_x": 0.25,
+      "angular_z": 0.0
+    },
+    {
+      "label": "ackermann_left",
+      "duration": 5.0,
+      "linear_x": 0.25,
+      "angular_z": 0.25
+    },
+    {
+      "label": "stop_mid",
+      "duration": 2.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0
+    },
+    {
+      "label": "spin_left",
+      "duration": 4.0,
+      "linear_x": 0.0,
+      "angular_z": 0.35
+    },
+    {
+      "label": "stop_final",
+      "duration": 2.0,
+      "linear_x": 0.0,
+      "angular_z": 0.0
+    }
+  ]
+}

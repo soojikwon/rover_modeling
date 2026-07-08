@@ -1,0 +1,5 @@
+runs/*
+!runs/stage*.md
+!runs/stage*.json
+__pycache__/
+*.pyc

@@ -1,0 +1,48 @@
+{
+  "name": "rover_model_params_flat_grid_candidate",
+  "status": "provisional_candidate",
+  "source": {
+    "aggregate_json": "/home/soojik/isaacsim/rover_test_harness/runs/stage1_flat_grid_aggregate.json",
+    "profile": "/home/soojik/isaacsim/rover_test_harness/config/flat_grid_characterization.json",
+    "accepted_clean_runs": 5,
+    "quality_requirement": "Quality flags must be empty"
+  },
+  "selection_criteria": {
+    "gain_candidate": "CV <= 0.15, IQR <= 0.15, and median in [0.0, 1.5]",
+    "delay_candidate": "IQR <= 0.5 sec and CV <= 0.35, or at least 4 of 5 samples within 0.4 sec of median",
+    "time_constant_candidate": "IQR <= 0.25 sec and range <= 0.5 sec"
+  },
+  "candidate_parameters": {
+    "vx_command_delay_sec": 2.090293,
+    "wz_command_delay_sec": 2.021572,
+    "wz_time_constant_sec": 0.12054,
+    "steady_vx_gain": 0.933798,
+    "steady_wz_gain": 0.623889,
+    "transition_wz_delay_by_mode_sec": {
+      "ackermann_to_spin": 0.0,
+      "spin_to_stop": 2.289374,
+      "stop_to_spin": 2.189272
+    }
+  },
+  "held_for_more_data": {
+    "vx_time_constant_sec": {
+      "median": 0.240514,
+      "reason": "time-constant spread is above stability threshold"
+    },
+    "transition_wz_delay_by_mode_sec": {
+      "ackermann_to_stop": {
+        "median": 1.486258,
+        "reason": "insufficient valid samples and high spread"
+      },
+      "spin_to_ackermann": {
+        "median": 0.915931,
+        "reason": "IQR and CV are above delay stability threshold"
+      }
+    }
+  },
+  "notes": [
+    "Use these values as first rover_modeling candidates, not as final calibrated parameters.",
+    "Before planner/MPC validation, compare odom against Isaac ground truth pose/velocity if available.",
+    "Do not use rejected runs with odom_stamp_regression or odom_pose_jump for tuning."
+  ]
+}
