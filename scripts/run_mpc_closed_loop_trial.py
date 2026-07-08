@@ -152,6 +152,12 @@ def lifecycle_set(node_name: str, transition: str, env: dict[str, str], timeout_
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-profile", choices=["current", "candidate", "candidate_v2"], required=True)
+    parser.add_argument("--variant-label")
+    parser.add_argument("--rover-steady-vx-gain", type=float)
+    parser.add_argument("--rover-steady-wz-gain", type=float)
+    parser.add_argument("--rover-wz-time-constant-sec", type=float)
+    parser.add_argument("--rover-ackermann-to-spin-delay-sec", type=float)
+    parser.add_argument("--rover-spin-to-ackermann-delay-sec", type=float)
     parser.add_argument("--robot", default="rover")
     parser.add_argument("--world", default="flat_grid")
     parser.add_argument("--headless", action="store_true")
@@ -174,7 +180,8 @@ def main() -> int:
         sys.stdout.reconfigure(line_buffering=True)
     args = parse_args()
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    run_dir = args.runs_dir / f"{timestamp}_mpc_closed_loop_{args.scenario}_{args.model_profile}"
+    variant_label = args.variant_label or args.model_profile
+    run_dir = args.runs_dir / f"{timestamp}_mpc_closed_loop_{args.scenario}_{variant_label}"
     run_dir.mkdir(parents=True, exist_ok=True)
     ros_home = run_dir / "ros_home"
     ros_log_dir = run_dir / "ros_log"
@@ -202,6 +209,14 @@ def main() -> int:
 
     manifest: dict[str, Any] = {
         "model_profile": args.model_profile,
+        "variant_label": variant_label,
+        "rover_model_overrides": {
+            "steady_vx_gain": args.rover_steady_vx_gain,
+            "steady_wz_gain": args.rover_steady_wz_gain,
+            "wz_time_constant_sec": args.rover_wz_time_constant_sec,
+            "ackermann_to_spin_delay_sec": args.rover_ackermann_to_spin_delay_sec,
+            "spin_to_ackermann_delay_sec": args.rover_spin_to_ackermann_delay_sec,
+        },
         "scenario": args.scenario,
         "robot": args.robot,
         "world": args.world,
@@ -253,6 +268,16 @@ def main() -> int:
             "-p",
             f"mpc.rover_model.profile:={args.model_profile}",
         ]
+        rover_override_args = {
+            "mpc.rover_model.steady_vx_gain": args.rover_steady_vx_gain,
+            "mpc.rover_model.steady_wz_gain": args.rover_steady_wz_gain,
+            "mpc.rover_model.wz_time_constant_sec": args.rover_wz_time_constant_sec,
+            "mpc.rover_model.ackermann_to_spin_delay_sec": args.rover_ackermann_to_spin_delay_sec,
+            "mpc.rover_model.spin_to_ackermann_delay_sec": args.rover_spin_to_ackermann_delay_sec,
+        }
+        for param_name, param_value in rover_override_args.items():
+            if param_value is not None:
+                controller_cmd.extend(["-p", f"{param_name}:={param_value}"])
         print("[run_mpc_closed_loop] launching motion_controller")
         controller_proc = subprocess.Popen(controller_cmd, stdout=controller_log, stderr=subprocess.STDOUT, env=ros_env)
         manifest["motion_controller_pid"] = controller_proc.pid

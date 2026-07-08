@@ -1,0 +1,34 @@
+{
+  "description": "Straight-only conservative vx gain sweep. Run many trials detached, then aggregate valid runs.",
+  "scenario": "straight_characterization",
+  "sim_warmup_sec": 45.0,
+  "topic_wait_sec": 120.0,
+  "headless": true,
+  "variants": [
+    {
+      "label": "current",
+      "model_profile": "current"
+    },
+    {
+      "label": "vx_gain_098",
+      "model_profile": "candidate_v2",
+      "overrides": {
+        "steady_vx_gain": 0.98
+      }
+    },
+    {
+      "label": "vx_gain_097",
+      "model_profile": "candidate_v2",
+      "overrides": {
+        "steady_vx_gain": 0.97
+      }
+    },
+    {
+      "label": "vx_gain_095",
+      "model_profile": "candidate_v2",
+      "overrides": {
+        "steady_vx_gain": 0.95
+      }
+    }
+  ]
+}
