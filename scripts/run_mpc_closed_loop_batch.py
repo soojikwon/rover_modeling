@@ -14,7 +14,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--profiles", nargs="+", default=["current", "candidate"])
     parser.add_argument("--trials", type=int, default=5)
     parser.add_argument("--duration", type=float, default=12.0)
-    parser.add_argument("--scenario", choices=["simple", "refined_stage3"], default="simple")
+    parser.add_argument("--scenario", choices=["simple", "refined_stage3", "straight_characterization"], default="simple")
     parser.add_argument("--sim-warmup-sec", type=float)
     parser.add_argument("--topic-wait-sec", type=float)
     parser.add_argument("--domain-base", type=int, default=100)

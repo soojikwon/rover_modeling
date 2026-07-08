@@ -1,0 +1,107 @@
+{
+  "before_variant": "straight_current_clean5",
+  "after_variant": "straight_candidate_v2_clean5",
+  "before_run_count": 5,
+  "after_run_count": 5,
+  "metrics": {
+    "final_displacement_m": {
+      "before": 1.69127,
+      "after": 1.643463,
+      "delta": -0.047807,
+      "percent_change": -2.827,
+      "improvement": null,
+      "improvement_percent": null,
+      "verdict": "reference"
+    },
+    "final_stop_tail_abs_vx_mps": {
+      "before": 0.000311,
+      "after": 0.000325,
+      "delta": 1.4e-05,
+      "percent_change": 4.502,
+      "improvement": -1.4e-05,
+      "improvement_percent": -4.502,
+      "verdict": "regressed"
+    },
+    "final_stop_tail_abs_wz_radps": {
+      "before": 7.8e-05,
+      "after": 7.1e-05,
+      "delta": -7e-06,
+      "percent_change": -8.974,
+      "improvement": 7e-06,
+      "improvement_percent": 8.974,
+      "verdict": "improved"
+    },
+    "final_yaw_delta_rad": {
+      "before": 0.001474,
+      "after": -0.001855,
+      "delta": -0.003329,
+      "percent_change": -225.848,
+      "improvement": null,
+      "improvement_percent": null,
+      "verdict": "reference"
+    },
+    "max_stop_drift_m": {
+      "before": 0.090865,
+      "after": 0.100872,
+      "delta": 0.010007,
+      "percent_change": 11.013,
+      "improvement": -0.010007,
+      "improvement_percent": -11.013,
+      "verdict": "regressed"
+    },
+    "max_stop_yaw_drift_rad": {
+      "before": 0.001538,
+      "after": 0.003275,
+      "delta": 0.001737,
+      "percent_change": 112.939,
+      "improvement": -0.001737,
+      "improvement_percent": -112.939,
+      "verdict": "regressed"
+    },
+    "mean_abs_vx_error_mps": {
+      "before": 0.025465,
+      "after": 0.024911,
+      "delta": -0.000554,
+      "percent_change": -2.176,
+      "improvement": 0.000554,
+      "improvement_percent": 2.176,
+      "verdict": "improved"
+    },
+    "median_vx_gain": {
+      "before": 1.12008,
+      "after": 1.110618,
+      "delta": -0.009462,
+      "percent_change": -0.845,
+      "improvement": 0.009462,
+      "improvement_percent": 7.88,
+      "verdict": "improved"
+    },
+    "path_length_m": {
+      "before": 1.692887,
+      "after": 1.647976,
+      "delta": -0.044911,
+      "percent_change": -2.653,
+      "improvement": null,
+      "improvement_percent": null,
+      "verdict": "reference"
+    },
+    "total_stop_drift_m": {
+      "before": 0.261355,
+      "after": 0.249054,
+      "delta": -0.012301,
+      "percent_change": -4.707,
+      "improvement": 0.012301,
+      "improvement_percent": 4.707,
+      "verdict": "improved"
+    },
+    "final_delta_radius_m": {
+      "before": 0.14223,
+      "after": 0.099783,
+      "delta": -0.042447,
+      "percent_change": -29.844,
+      "improvement": 0.042447,
+      "improvement_percent": 29.844,
+      "verdict": "improved"
+    }
+  }
+}

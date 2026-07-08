@@ -115,7 +115,11 @@ def wait_for_topics(topics: list[str], timeout_sec: float, env: dict[str, str]) 
     deadline = time.monotonic() + timeout_sec
     wanted = set(topics)
     while time.monotonic() < deadline:
-        result = run_command([python, "-c", TOPIC_PROBE_SCRIPT], env, timeout=3.0)
+        try:
+            result = run_command([python, "-c", TOPIC_PROBE_SCRIPT], env, timeout=3.0)
+        except subprocess.TimeoutExpired:
+            time.sleep(1.0)
+            continue
         if result.returncode == 0 and wanted.issubset(set(result.stdout.splitlines())):
             return True
         time.sleep(1.0)
@@ -153,7 +157,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--no-launch-sim", action="store_true")
     parser.add_argument("--duration", type=float, default=28.0)
-    parser.add_argument("--scenario", choices=["simple", "refined_stage3"], default="simple")
+    parser.add_argument("--scenario", choices=["simple", "refined_stage3", "straight_characterization"], default="simple")
     parser.add_argument("--sim-warmup-sec", type=float, default=15.0)
     parser.add_argument("--topic-wait-sec", type=float, default=45.0)
     parser.add_argument("--ros-domain-id", type=int)

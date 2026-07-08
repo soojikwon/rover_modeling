@@ -135,6 +135,16 @@ class MpcClosedLoopProfile(Node):
         self.last_rtf = float(msg.data)
 
     def _make_phases(self) -> list[PhaseSpec]:
+        if self.args.scenario == "straight_characterization":
+            return [
+                PhaseSpec("settle_stop", 3.0, "stop"),
+                PhaseSpec("straight_low", 8.0, "trajectory", length=0.8, target_speed=0.15, points=16),
+                PhaseSpec("stop_after_low", 4.0, "stop"),
+                PhaseSpec("straight_mid", 8.0, "trajectory", length=1.2, target_speed=0.25, points=20),
+                PhaseSpec("stop_after_mid", 4.0, "stop"),
+                PhaseSpec("straight_high", 8.0, "trajectory", length=1.6, target_speed=0.35, points=24),
+                PhaseSpec("stop_final", 4.0, "stop"),
+            ]
         if self.args.scenario == "refined_stage3":
             return [
                 PhaseSpec("settle_stop", 3.0, "stop"),
@@ -290,7 +300,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--summary", type=Path)
     parser.add_argument("--odom-topic", default="/motor_driver_node/odom")
     parser.add_argument("--duration", type=float, default=28.0)
-    parser.add_argument("--scenario", choices=["simple", "refined_stage3"], default="simple")
+    parser.add_argument("--scenario", choices=["simple", "refined_stage3", "straight_characterization"], default="simple")
     parser.add_argument("--rate-hz", type=float, default=25.0)
     parser.add_argument("--length", type=float, default=1.0)
     parser.add_argument("--lateral-offset", type=float, default=0.25)
