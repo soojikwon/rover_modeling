@@ -4,7 +4,7 @@ set -euo pipefail
 HARNESS_DIR="/home/soojik/isaacsim/rover_test_harness"
 CONFIG="${1:-${HARNESS_DIR}/config/straight_vx_gain_sweep.json}"
 TRIALS="${2:-20}"
-DOMAIN_BASE="${3:-300}"
+DOMAIN_BASE="${3:-40}"
 STAMP="$(date +%Y%m%d_%H%M%S)"
 LOG="${HARNESS_DIR}/runs/detached_sweep_${STAMP}.log"
 

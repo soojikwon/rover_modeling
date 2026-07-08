@@ -50,6 +50,14 @@ def main() -> int:
     variants = config.get("variants", [])
     if not variants:
         raise SystemExit(f"sweep config has no variants: {args.config}")
+    total_trials = len(variants) * args.trials
+    max_domain_id = args.domain_base + total_trials - 1
+    if max_domain_id > 200:
+        raise SystemExit(
+            "ROS_DOMAIN_ID range is too high for CycloneDDS: "
+            f"{args.domain_base}..{max_domain_id}. "
+            "Use a lower --domain-base, for example 30 for small sweeps or 40 for 80-run sweeps."
+        )
 
     sweep_id = time.strftime("%Y%m%d_%H%M%S")
     manifest = {

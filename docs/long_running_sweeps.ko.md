@@ -30,7 +30,7 @@
 
 ```bash
 cd /home/soojik/isaacsim/rover_test_harness
-./scripts/start_detached_sweep.sh ./config/straight_vx_gain_sweep.json 20 300
+./scripts/start_detached_sweep.sh ./config/straight_vx_gain_sweep.json 20 40
 ```
 
 출력으로 `pid`와 `log` 경로가 나온다. 이후 Codex가 붙어 있지 않아도 job은 계속 돈다.
@@ -67,6 +67,21 @@ runs/sweep_<timestamp>_vx_gain_098_vs_current.md/json
 ...
 runs/sweep_<timestamp>_summary.json
 ```
+
+## ROS_DOMAIN_ID 주의
+
+CycloneDDS는 너무 큰 `ROS_DOMAIN_ID`에서 discovery port가 범위를 초과할 수 있다.
+`300`처럼 큰 값은 사용하지 않는다.
+
+권장:
+
+| 실행 규모 | 권장 domain base |
+| --- | ---: |
+| 4 variants x 3 trials = 12 runs | `30` |
+| 4 variants x 20 trials = 80 runs | `40` |
+
+하네스는 sweep 시작 전에 domain 범위를 검사하며, 마지막 domain이 `200`을 넘으면
+실행하지 않는다.
 
 ## 판단 기준
 
