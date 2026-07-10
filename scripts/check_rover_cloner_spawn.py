@@ -27,6 +27,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--spacing", type=float, default=3.0)
     parser.add_argument("--steps", type=int, default=120)
     parser.add_argument("--headless", action="store_true", default=True)
+    parser.add_argument("--no-ground", action="store_true", help="Do not create a local static ground collider.")
     parser.add_argument(
         "--renderer",
         default="None",
@@ -51,6 +52,18 @@ def get_translation(stage: Any, prim_path: str) -> list[float] | None:
     if not isinstance(translation, Gf.Vec3d):
         translation = Gf.Vec3d(translation)
     return [float(translation[0]), float(translation[1]), float(translation[2])]
+
+
+def create_local_ground(stage: Any, prim_path: str = "/World/Ground") -> str:
+    from pxr import Gf, UsdGeom, UsdPhysics
+
+    cube = UsdGeom.Cube.Define(stage, prim_path)
+    cube.CreateSizeAttr(1.0)
+    cube.AddTranslateOp().Set(Gf.Vec3d(0.0, 0.0, -0.05))
+    cube.AddScaleOp().Set(Gf.Vec3f(50.0, 50.0, 0.05))
+    prim = cube.GetPrim()
+    UsdPhysics.CollisionAPI.Apply(prim)
+    return prim_path
 
 
 def find_articulation_roots(stage: Any, rover_paths: list[str]) -> dict[str, list[str]]:
@@ -88,6 +101,9 @@ def main() -> int:
 
         world = World(stage_units_in_meters=1.0)
         stage = world.stage
+        ground_path = None
+        if not args.no_ground:
+            ground_path = create_local_ground(stage)
 
         base_path = "/World/Rovers"
         source_path = f"{base_path}/Rover_0"
@@ -125,6 +141,7 @@ def main() -> int:
             "num_clone_paths": len(rover_paths),
             "steps": args.steps,
             "clone_paths": rover_paths,
+            "ground_path": ground_path,
             "initial_positions": initial_positions,
             "final_positions": final_positions,
             "articulation_roots": articulation_roots,

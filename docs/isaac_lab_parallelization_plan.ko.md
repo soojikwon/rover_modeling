@@ -120,8 +120,47 @@ articulation roots:
 - 현재 검증은 ground plane 없이 실행했습니다. 따라서 step 이후 z 위치가 아래로 떨어지는 것은 정상이며, 이번 검증의 실패 조건이 아닙니다.
 - 현재 터미널 세션에서는 `NVML_ERROR_DRIVER_NOT_LOADED`, `no CUDA-capable device is detected` 경고가 출력됐습니다. `nvidia-smi`도 `couldn't communicate with the NVIDIA driver`로 실패했습니다. 병렬 Isaac Lab 테스트의 목적은 GPU 병렬화이므로, 실제 대량 sweep 전에는 이 세션에서 GPU가 정상적으로 잡히는지 반드시 다시 확인해야 합니다.
 - `rover.usd` 전체 scene 파일로는 default prim reference 경고가 발생했습니다. 병렬 로봇 인스턴싱에는 `configuration/rover_physics.usd`를 기준 asset으로 사용하는 편이 더 적합합니다.
+- 이후 local static ground collider를 직접 생성해서 다시 실행했을 때도 4개 clone이 모두 바닥 근처에 유지됐습니다. 즉 외부 flat-grid asset 없이도 병렬 테스트용 최소 바닥 환경을 만들 수 있습니다.
 
 ### 4. Isaac Lab 환경 구현
+
+Isaac Lab로 넘어가기 전, `isaacsim.core.cloner` 기반으로 각 clone에 서로 다른 open-loop motion primitive를 넣을 수 있는지 확인합니다.
+
+```bash
+cd /home/soojik/isaacsim
+./python.sh ./rover_test_harness/scripts/run_cloner_motion_primitive_probe.py \
+  --settle-steps 60 \
+  --steps 240 \
+  --renderer None \
+  --out ./rover_test_harness/runs/cloner_motion_primitive_probe.json
+```
+
+이 probe는 아직 최종 성능 평가가 아닙니다. 목적은 아래 세 가지입니다.
+
+- 여러 rover clone에 서로 다른 primitive를 동시에 할당할 수 있는지 확인한다.
+- ROS 2 `/cmd_vel` 없이 USD joint drive target을 직접 바꾸는 구조가 가능한지 확인한다.
+- Isaac Lab 병렬 환경에서 사용할 action interface의 초안을 잡는다.
+
+현재 실행 결과:
+
+```text
+date: 2026-07-10
+command: run_cloner_motion_primitive_probe.py --settle-steps 60 --steps 240 --renderer None
+status: passed
+
+primitive       xy displacement
+straight        1.598 m
+left_curve      1.207 m
+right_curve     1.176 m
+spin_left       0.010 m
+```
+
+이 결과의 의미:
+
+- 각 clone에 서로 다른 wheel/steer drive target을 동시에 넣을 수 있음을 확인했습니다.
+- straight, curve, spin primitive가 서로 다른 이동 패턴을 만들었습니다.
+- 특히 `spin_left`는 거의 제자리 이동으로 남아서, “제자리 회전 계열 primitive”를 별도 후보로 다룰 수 있는 가능성을 보여줍니다.
+- 아직 yaw 변화량은 기록하지 않았습니다. 다음 probe에서는 yaw, path length, 도착 시간, 목표점 오차를 추가해야 합니다.
 
 정식 구현에서는 각 로버 인스턴스를 하나의 environment로 보고, 각 environment마다 서로 다른 후보를 할당합니다.
 
