@@ -25,7 +25,8 @@
 ```text
 Isaac Sim root: /home/soojik/isaacsim
 Isaac Sim version: 5.1.0-rc.19+release.26219.9c81211b.gl
-Rover USD: /home/soojik/isaacsim/assets/robots/rover/rover/rover.usd
+Rover scene USD: /home/soojik/isaacsim/assets/robots/rover/rover/rover.usd
+Rover physics USD: /home/soojik/isaacsim/assets/robots/rover/rover/configuration/rover_physics.usd
 Existing launcher: /home/soojik/scripts/gole_isaacsim.py
 ```
 
@@ -71,6 +72,8 @@ cd /home/soojik/isaacsim
 
 Isaac Lab 설치 전이라도 `isaacsim.core.cloner`를 사용하면 로버 USD를 여러 개 복제할 수 있는지 확인할 수 있습니다.
 
+이 검증에서는 전체 scene 파일인 `/home/soojik/isaacsim/assets/robots/rover/rover/rover.usd`가 아니라, 순수 로봇 물리 계층에 가까운 `/home/soojik/isaacsim/assets/robots/rover/rover/configuration/rover_physics.usd`를 사용합니다. 전체 scene 파일은 flat grid, render 설정, world 구성까지 함께 들어 있어서 병렬 로봇 인스턴싱에는 무겁고 부적합합니다.
+
 이 검증에서 확인할 것은 아래입니다.
 
 - 로버 USD가 여러 개 로드되는가
@@ -79,6 +82,44 @@ Isaac Lab 설치 전이라도 `isaacsim.core.cloner`를 사용하면 로버 USD�
 - 여러 articulation view를 한 번에 잡을 수 있는가
 
 이 단계에서는 ROS 2 bridge를 쓰지 않는 편이 좋습니다. ROS topic을 로버마다 분리하면 복잡도가 커지기 때문입니다. 병렬 sweep에서는 `/cmd_vel` 대신 articulation command 또는 physics API를 직접 쓰는 구조가 더 적합합니다.
+
+실행 명령:
+
+```bash
+cd /home/soojik/isaacsim
+./python.sh ./rover_test_harness/scripts/check_rover_cloner_spawn.py \
+  --num-clones 4 \
+  --steps 120 \
+  --renderer None \
+  --out ./rover_test_harness/runs/rover_cloner_spawn_check.json
+```
+
+이 테스트가 통과하면 “로버 asset을 병렬 환경에 올리는 것”은 1차로 가능하다고 볼 수 있습니다. 다만 이것은 아직 주행 성능 테스트가 아니라, 병렬 테스트 환경으로 넘어가기 위한 asset/physics 준비 검증입니다.
+
+현재 실행 결과:
+
+```text
+date: 2026-07-10
+command: check_rover_cloner_spawn.py --num-clones 4 --steps 30 --renderer None
+asset: /home/soojik/isaacsim/assets/robots/rover/rover/configuration/rover_physics.usd
+status: passed
+clone paths:
+  /World/Rovers/Rover_0
+  /World/Rovers/Rover_1
+  /World/Rovers/Rover_2
+  /World/Rovers/Rover_3
+articulation roots:
+  /World/Rovers/Rover_0/base_link
+  /World/Rovers/Rover_1/base_link
+  /World/Rovers/Rover_2/base_link
+  /World/Rovers/Rover_3/base_link
+```
+
+주의할 점:
+
+- 현재 검증은 ground plane 없이 실행했습니다. 따라서 step 이후 z 위치가 아래로 떨어지는 것은 정상이며, 이번 검증의 실패 조건이 아닙니다.
+- 현재 터미널 세션에서는 `NVML_ERROR_DRIVER_NOT_LOADED`, `no CUDA-capable device is detected` 경고가 출력됐습니다. `nvidia-smi`도 `couldn't communicate with the NVIDIA driver`로 실패했습니다. 병렬 Isaac Lab 테스트의 목적은 GPU 병렬화이므로, 실제 대량 sweep 전에는 이 세션에서 GPU가 정상적으로 잡히는지 반드시 다시 확인해야 합니다.
+- `rover.usd` 전체 scene 파일로는 default prim reference 경고가 발생했습니다. 병렬 로봇 인스턴싱에는 `configuration/rover_physics.usd`를 기준 asset으로 사용하는 편이 더 적합합니다.
 
 ### 4. Isaac Lab 환경 구현
 

@@ -1,6 +1,6 @@
 {
   "num_envs": 128,
-  "asset_usd": "/home/soojik/isaacsim/assets/robots/rover/rover/rover.usd",
+  "asset_usd": "/home/soojik/isaacsim/assets/robots/rover/rover/configuration/rover_physics.usd",
   "scenario": {
     "name": "goal_to_goal_motion_primitives",
     "start_pose": {
