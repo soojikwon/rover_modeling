@@ -1,0 +1,80 @@
+{
+  "num_envs": 128,
+  "asset_usd": "/home/soojik/isaacsim/assets/robots/rover/rover/rover.usd",
+  "scenario": {
+    "name": "goal_to_goal_motion_primitives",
+    "start_pose": {
+      "x": 0.0,
+      "y": 0.0,
+      "yaw_deg": 90.0
+    },
+    "goal_pose": {
+      "x": 10.0,
+      "y": 10.0,
+      "yaw_deg": 90.0
+    },
+    "timeout_sec": 40.0,
+    "metrics": [
+      "arrival_time_sec",
+      "final_position_error_m",
+      "final_yaw_error_deg",
+      "path_length_m",
+      "max_lateral_error_m",
+      "stop_drift_m",
+      "mode_transition_count",
+      "collision"
+    ]
+  },
+  "motion_primitives": [
+    {
+      "name": "wide_curve",
+      "description": "Ackermann curve with small steering angle."
+    },
+    {
+      "name": "medium_curve",
+      "description": "Ackermann curve with moderate steering angle."
+    },
+    {
+      "name": "tight_curve",
+      "description": "Ackermann curve near allowed steering limit."
+    },
+    {
+      "name": "spin_then_straight",
+      "description": "Spin toward the goal direction, then drive straight."
+    },
+    {
+      "name": "hybrid_spin_curve",
+      "description": "Partial spin followed by Ackermann curve."
+    }
+  ],
+  "variants": [
+    {
+      "label": "current_baseline",
+      "primitive": "medium_curve",
+      "speed_mps": 0.4,
+      "curvature_1pm": 0.1,
+      "spin_yaw_rate_radps": 0.0
+    },
+    {
+      "label": "wide_curve_v04_k005",
+      "primitive": "wide_curve",
+      "speed_mps": 0.4,
+      "curvature_1pm": 0.05,
+      "spin_yaw_rate_radps": 0.0
+    },
+    {
+      "label": "tight_curve_v03_k020",
+      "primitive": "tight_curve",
+      "speed_mps": 0.3,
+      "curvature_1pm": 0.2,
+      "spin_yaw_rate_radps": 0.0
+    },
+    {
+      "label": "spin_then_straight_w08",
+      "primitive": "spin_then_straight",
+      "speed_mps": 0.4,
+      "curvature_1pm": 0.0,
+      "spin_yaw_rate_radps": 0.8
+    }
+  ]
+}
