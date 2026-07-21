@@ -1,9 +1,10 @@
 # Promoted model full-stack 검증 인수인계
 
 - 기준일: 2026-07-20
-- branch: `feature/promoted-model-validation`
+- branch: `feature/rover_kinematic_model`
 - harness: `/home/soojik/isaacsim/rover_test_harness`
 - promoted profile: `straight_stop_ackermann_spin_transition_characterized`
+- project management policy: `docs/rover_kinematic_model_project_policy.ko.md`
 
 ## 완료한 작업
 
