@@ -71,11 +71,44 @@ A 조건 smoke run은 성공했다.
 
 40회 batch는 사용자 요청으로 중단됐으며 완료된 trial은 없다. 관련 프로세스가 남아 있지 않고 progress 파일도 생성되지 않았다.
 
+### 2026-07-21 재개: 4/40 중간 기록
+
+- GPU 0, ROS domain 150부터 재개했다.
+- repetition 1의 A/B/C/D를 모두 완료했다.
+- 성공 4/4, 실패 0, timeout 0
+- 자동 진행표: `runs/validation_20260720_short_goal_5m_abcd/progress.md`
+- 부분 요약: `runs/validation_20260720_short_goal_5m_abcd/summary.md`
+
+| 조건 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 13.300s | 0.4391m | 0.0047rad | 0.0607m | 0.1063rad/s |
+| B | 13.650s | 0.4278m | 0.0033rad | 0.0687m | 0.1042rad/s |
+| C | 16.000s | 0.4748m | 0.0648rad | 0.0245m | 0.0805rad/s |
+| D | 16.467s | 0.4707m | 0.0897rad | 0.0279m | 0.0766rad/s |
+
+아직 조건별 1회 결과이므로 성능 판정에는 사용하지 않는다. batch는 repetition 2부터 계속 실행 중이다.
+
+### 8/40 중간 기록
+
+- repetition 1~2의 A/B/C/D 완료
+- 성공 8/8, 실패 0, timeout 0
+
+2회 중앙값:
+
+| 조건 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 13.275s | 0.4375m | 0.0050rad | 0.0618m | 0.1071rad/s |
+| B | 13.650s | 0.4290m | 0.0017rad | 0.0682m | 0.1048rad/s |
+| C | 16.292s | 0.4719m | 0.0642rad | 0.0276m | 0.0773rad/s |
+| D | 16.292s | 0.4766m | 0.0743rad | 0.0223m | 0.0759rad/s |
+
+2회 결과에서도 current-planner 조건 A/B가 빠르고 heading-aware C/D가 stop drift를 줄이는 경향이 보인다. 표본이 적으므로 판정은 10회 완료 후 수행한다.
+
 ## 다음 실행
 
 ```bash
 cd /home/soojik/isaacsim/rover_test_harness
-env CUDA_VISIBLE_DEVICES=2 python3 scripts/run_full_stack_validation_batch.py \
+env CUDA_VISIBLE_DEVICES=0 python3 scripts/run_full_stack_validation_batch.py \
   --config config/full_stack_short_goal_5m_abcd_repeat_20260720.json \
   --timeout-sec 600
 ```
@@ -104,5 +137,6 @@ python3 scripts/summarize_full_stack_validation.py \
 - 기존 evaluator는 phase 전환 직전 row 때문에 `reached_goal=false`를 기록할 수 있다.
 - 최종 batch 성공 판정은 `summary.json.reached_goal_sim_sec`를 기준으로 한다.
 - 다른 사용자 `junh`의 Isaac FMS Sim PID 2960461은 건드리지 않는다.
+- 이 프로젝트의 신규 검증 실행은 사용자 지정에 따라 GPU 0을 우선 사용한다.
 - GPU/ROS socket 접근은 sandbox 밖 권한이 필요하다.
 - 저장소에는 이번 작업 이전부터 다수의 tracked/untracked 변경이 있다. 관련 없는 파일을 함께 stage하지 않는다.

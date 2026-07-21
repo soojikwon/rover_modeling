@@ -85,3 +85,10 @@
 - `gole_plant`: `feature/rover_kinematic_model`, 로컬 작업 및 미커밋 수정 존재
 - `rover_test_harness`: `feature/rover_kinematic_model`, 개인 `origin`을 추적하며 Isaac 검증 진행 중
 - 회사 제품 저장소와 개인 하네스 저장소의 Git history는 독립적으로 유지한다.
+
+## 검증 장치 운영
+
+- 이 프로젝트의 Isaac/Isaac Lab 검증은 GPU 0을 기본 장치로 사용한다.
+- 실행 명령에 `CUDA_VISIBLE_DEVICES=0`을 명시한다.
+- 실행 전 `nvidia-smi`로 다른 사용자의 프로세스와 여유 메모리를 확인한다.
+- 다른 사용자의 프로세스를 종료하거나 변경하지 않고, 별도 ROS domain과 run directory를 사용한다.
