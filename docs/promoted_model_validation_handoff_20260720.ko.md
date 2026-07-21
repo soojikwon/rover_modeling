@@ -151,32 +151,72 @@ A 조건 smoke run은 성공했다.
 - local planner lookahead target 수정 후 동일 smoke가 20.967초에 목표 도달했다.
 - 다음 실행은 `turn_goal_2x8` A/B/C/D 각 5회다.
 
+### turn_goal_2x8 4/20 중간 기록
+
+- repetition 1의 A/B/C/D 완료
+- 성공 4/4, 실패 0, timeout 0
+- 모든 조건에서 `spin_turn → ackermann → stop` 전환 후 목표 도달
+
+| 조건 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 19.200s | 0.4560m | 0.0095rad | 0.0888m | 0.0980rad/s |
+| B | 19.317s | 0.4609m | 0.0002rad | 0.0854m | 0.0967rad/s |
+| C | 22.167s | 0.5163m | 0.0054rad | 0.0337m | 0.0771rad/s |
+| D | 22.183s | 0.5222m | 0.0170rad | 0.0264m | 0.0800rad/s |
+
+조건별 1회뿐이므로 모델 승격 판정에는 사용하지 않는다. batch는 repetition 2부터 계속 실행 중이다.
+
+### turn_goal_2x8 20/20 최종 결과
+
+- 완료: 2026-07-21
+- A/B/C/D 각 유효 5회, 목표 도달 20/20
+- 최종 요약: `runs/validation_20260721_turn_goal_2x8_abcd/summary.md`
+- 원시 집계: `runs/validation_20260721_turn_goal_2x8_abcd/summary.json`
+- 실행 이력: `runs/validation_20260721_turn_goal_2x8_abcd/progress.md`
+- 모든 유효 trial에서 `spin_turn → ackermann → stop` 전환 후 목표 도달
+
+5회 중앙값:
+
+| 조건 | 성공 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 5/5 | 19.200s | 0.4798m | 0.0095rad | 0.0691m | 0.0994rad/s |
+| B | 5/5 | 18.667s | 0.4721m | 0.0033rad | 0.0751m | 0.1001rad/s |
+| C | 5/5 | 22.167s | 0.5163m | 0.0113rad | 0.0337m | 0.0814rad/s |
+| D | 5/5 | 22.183s | 0.5204m | 0.0123rad | 0.0290m | 0.0811rad/s |
+
+해석:
+
+- B vs A: 도착 시간 -2.8%, 위치 오차 -1.6%, yaw 오차 -65%, stop drift +8.7%다. 모델만 교체한 B는 회전 목표에서도 뚜렷한 회귀 없이 통과했다.
+- D vs C: 도착 시간은 동등하고 위치 오차 +0.8%, stop drift -13.9%다. yaw 오차 차이는 약 0.0009rad로 절대값이 작다.
+- D vs A: stop drift는 약 58% 감소하지만 도착 시간이 약 15.5% 늘어 heading-aware 조합은 기본값으로 승격하지 않는다.
+- promoted rover model은 지금까지 대각선, short goal, `(2,8)` 회전 목표에서 모델 비열화 gate를 통과했다. 전체 승격은 `(0,8)`, 좌우 대칭, 동작 primitive와 실제 로봇 시험 전까지 보류한다.
+
+실행 이상 및 조치:
+
+- B repetition 4에서 Isaac Sim 시작이 약 15분 지연되어 batch 제한시간 600초를 초과했다.
+- timeout 뒤 Isaac PID `4087182`가 GPU에 남았고, 같은 ROS domain의 후속 실행과 간섭할 수 있어 해당 시험은 무효 처리했다.
+- 정확한 soojik 소유 process group만 종료하고 B repetition 4를 GPU 0에서 재실행했으며 정상 목표 도달했다.
+- 원 timeout record와 raw run은 감사 이력으로 보존하고, 집계기는 완료된 보충 run만 유효 표본으로 사용했다.
+- batch runner가 timeout 시 trial에 SIGTERM을 보내도록 하고, trial runner가 신호를 받으면 자신이 띄운 Isaac/planner/controller/profile process group을 `finally`에서 정리하도록 보강했다.
+
+### turn_goal_0x8 A smoke
+
+- run: `runs/20260721_085937_full_stack_turn_goal_0x8_validation_20260721_turn_goal_0x8_A_smoke`
+- 조건: current model, current planner, GPU 0, ROS domain 220
+- 결과: `spin_turn → ackermann → stop` 전환 및 목표 도달
+- 목표 도달 sim time: 21.167초
+- 정지 후 최종 위치 오차: 약 0.521m
+- 정지 후 최종 yaw 오차: 약 0.0015rad
+- 다음 실행: `turn_goal_0x8` A/B/C/D 각 5회, 총 20회
+
 ## 다음 실행
 
-```bash
-cd /home/soojik/isaacsim/rover_test_harness
-env CUDA_VISIBLE_DEVICES=0 python3 scripts/run_full_stack_validation_batch.py \
-  --config config/full_stack_short_goal_5m_abcd_repeat_20260720.json \
-  --timeout-sec 600
-```
-
-완료 후:
-
-```bash
-python3 scripts/summarize_full_stack_validation.py \
-  --progress runs/validation_20260720_short_goal_5m_abcd/progress.json \
-  --out-json runs/validation_20260720_short_goal_5m_abcd/summary.json \
-  --out-md runs/validation_20260720_short_goal_5m_abcd/summary.md
-```
-
-그 다음 순서:
-
-1. short_goal 결과의 B vs A, D vs C 비교
-2. `turn_goal_2x8` batch config 작성 및 반복
-3. `turn_goal_0x8` batch config 작성 및 반복
-4. 좌우 대칭 목표 추가
-5. 직진/정지, 좌우 원호, S자, 모드 전환 시나리오 추가
-6. corridor/docking/payload 환경으로 확대
+1. GPU 0 잔류 프로세스가 기준선인지 확인한다.
+2. `turn_goal_0x8` smoke에서 `spin_turn → ackermann → stop` 전환과 목표 도달을 확인한다.
+3. smoke 통과 후 A/B/C/D 각 5회 반복한다.
+4. 좌우 대칭 목표를 추가한다.
+5. 직진/정지, 좌우 원호, S자, 모드 전환 시나리오를 추가한다.
+6. 장애물 비용 항목을 구현한 뒤 corridor/docking/payload 환경으로 확대한다.
 
 ## 알려진 주의사항
 

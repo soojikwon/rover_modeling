@@ -32,6 +32,18 @@ finally:
 """
 
 
+class TrialInterrupted(RuntimeError):
+    """Raised when the batch runner asks this trial to stop cleanly."""
+
+    def __init__(self, signum: int) -> None:
+        super().__init__(f"trial interrupted by signal {signum}")
+        self.signum = signum
+
+
+def handle_termination_signal(signum: int, _frame: Any) -> None:
+    raise TrialInterrupted(signum)
+
+
 def apply_isaac_ros_env(env: dict[str, str], sim_root: Path) -> None:
     if not env.get("ROS_DISTRO"):
         env["ROS_DISTRO"] = "humble"
@@ -216,6 +228,8 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
     args = parse_args()
+    signal.signal(signal.SIGTERM, handle_termination_signal)
+    signal.signal(signal.SIGINT, handle_termination_signal)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     run_dir = args.runs_dir / f"{timestamp}_full_stack_{args.scenario}_{args.variant_label}"
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -420,6 +434,9 @@ def main() -> int:
         ]
         subprocess.run(evaluate_cmd, check=False, env=ros_env)
         return profile_return
+    except TrialInterrupted as exc:
+        print(f"[run_full_stack] interrupted by signal {exc.signum}; cleaning up")
+        return 128 + exc.signum
     finally:
         for proc, name in [
             (profile_proc, "full_stack_goal_profile"),

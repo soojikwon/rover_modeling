@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import signal
 import subprocess
 import sys
 import time
@@ -77,6 +79,24 @@ def find_run_dir(runs_dir: Path, scenario: str, variant_label: str, started_afte
         except FileNotFoundError:
             continue
     return None
+
+
+def run_trial(command: list[str], timeout_sec: float, cleanup_timeout_sec: float = 60.0) -> int:
+    """Run one trial and allow its signal handler to clean up child process groups."""
+    proc = subprocess.Popen(command, start_new_session=True)
+    try:
+        return proc.wait(timeout=timeout_sec)
+    except subprocess.TimeoutExpired:
+        proc.terminate()
+        try:
+            proc.wait(timeout=cleanup_timeout_sec)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
+        raise
 
 
 def main() -> int:
@@ -157,9 +177,8 @@ def main() -> int:
             returncode: int | None = None
             error: str | None = None
             try:
-                result = subprocess.run(command, check=False, timeout=args.timeout_sec)
-                returncode = result.returncode
-                status = "completed" if result.returncode == 0 else "failed"
+                returncode = run_trial(command, args.timeout_sec)
+                status = "completed" if returncode == 0 else "failed"
             except subprocess.TimeoutExpired:
                 status = "timeout"
                 error = f"trial exceeded {args.timeout_sec:.1f}s"
