@@ -57,7 +57,11 @@
 
 ## 개인 GitHub 보존 정책
 
-`rover_test_harness`에는 현재 Git remote가 없다. 개인 저장소 주소가 정해지기 전에는 임의의 remote를 추가하거나 push하지 않는다.
+`rover_test_harness`는 개인 저장소 `git@github.com:soojikwon/rover_modeling.git`을 `origin`으로 사용한다. HTTPS 인증정보는 서버에 없으므로 기존 개인 GitHub SSH 키를 사용한다.
+
+- 원격 `develop`: 하네스의 안정 기준선
+- 원격 `feature/rover_kinematic_model`: 현재 모델 검증 및 실험 기록
+- 회사 `gole_rover`/`gole_plant` remote와 개인 하네스 remote는 서로 독립적으로 유지
 
 개인 GitHub에 보존할 대상:
 
@@ -79,5 +83,5 @@
 
 - `gole_rover`: `feature/rover_kinematic_model`, 로컬 작업 존재
 - `gole_plant`: `feature/rover_kinematic_model`, 로컬 작업 및 미커밋 수정 존재
-- `rover_test_harness`: `feature/rover_kinematic_model`, Isaac 검증 진행 중
+- `rover_test_harness`: `feature/rover_kinematic_model`, 개인 `origin`을 추적하며 Isaac 검증 진행 중
 - 회사 제품 저장소와 개인 하네스 저장소의 Git history는 독립적으로 유지한다.
