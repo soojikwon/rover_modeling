@@ -90,9 +90,9 @@ SCENARIOS = {
     ),
     "turn_goal_2x8": GoalSpec(
         label="turn_goal_2x8",
-        forward_m=8.0,
-        lateral_m=2.0,
-        yaw_delta=math.atan2(2.0, 8.0),
+        forward_m=2.0,
+        lateral_m=8.0,
+        yaw_delta=math.atan2(8.0, 2.0),
         duration=28.0,
         xy_goal_tolerance=0.55,
         yaw_goal_tolerance=0.30,

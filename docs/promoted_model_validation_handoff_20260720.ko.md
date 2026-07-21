@@ -104,6 +104,53 @@ A 조건 smoke run은 성공했다.
 
 2회 결과에서도 current-planner 조건 A/B가 빠르고 heading-aware C/D가 stop drift를 줄이는 경향이 보인다. 표본이 적으므로 판정은 10회 완료 후 수행한다.
 
+### 30/40 중간 기록
+
+- repetition 1~7 전체와 repetition 8의 A/B 완료
+- 성공 30/30, 실패 0, timeout 0
+- A/B 각 8회, C/D 각 7회 누적
+
+누적 중앙값:
+
+| 조건 | 성공 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 8/8 | 13.058s | 0.4360m | 0.0058rad | 0.0629m | 0.1082rad/s |
+| B | 8/8 | 12.817s | 0.4356m | 0.0037rad | 0.0619m | 0.1102rad/s |
+| C | 7/7 | 16.000s | 0.4748m | 0.0636rad | 0.0245m | 0.0755rad/s |
+| D | 7/7 | 15.933s | 0.4747m | 0.0705rad | 0.0246m | 0.0780rad/s |
+
+중간 해석:
+
+- B vs A: 도착 시간 약 1.9% 감소, 위치 오차와 stop drift는 동등, 최종 yaw 오차는 약 36% 감소했다.
+- D vs C: 도착 시간·위치 오차·stop drift는 동등하지만 최종 yaw 오차가 약 0.0069rad 증가했다.
+- promoted model 자체는 short goal에서도 현재까지 뚜렷한 회귀 없이 동작한다.
+- 아직 조건별 10회가 아니므로 최종 승격 판정은 보류한다.
+
+### short_goal_5m 40/40 최종 결과
+
+- A/B/C/D 각 10회, 총 40회
+- 성공 40/40, 실패 0, timeout 0
+
+| 조건 | 성공 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 10/10 | 12.850s | 0.4330m | 0.0062rad | 0.0664m | 0.1088rad/s |
+| B | 10/10 | 12.817s | 0.4365m | 0.0037rad | 0.0615m | 0.1101rad/s |
+| C | 10/10 | 16.025s | 0.4753m | 0.0653rad | 0.0240m | 0.0758rad/s |
+| D | 10/10 | 15.917s | 0.4745m | 0.0693rad | 0.0251m | 0.0784rad/s |
+
+- B vs A: 시간 -0.3%, 위치 오차 +0.8%, stop drift -7.4%, yaw 오차 약 40% 감소로 promoted model은 비열화 없이 통과했다.
+- D vs C: 시간 -0.7%, 위치 오차 -0.2%, stop drift +4.6%로 동등했고 yaw 오차는 약 0.004rad 증가했다.
+- short-goal 모델 비열화 gate는 통과로 판정한다.
+
+### 복합 회전 검증 착수
+
+- path 및 planner 흐름 문서: `docs/full_stack_path_and_complex_scenario_design.ko.md`
+- `turn_goal_2x8` 좌표 정의를 실제 `(2,8)`, 목표 yaw 약 76도로 정정했다.
+- normal workflow인 `task_id=0`을 사용해 ModeManager를 활성화했다.
+- 첫 smoke에서 고정 mode target waypoint 버그를 발견했다.
+- local planner lookahead target 수정 후 동일 smoke가 20.967초에 목표 도달했다.
+- 다음 실행은 `turn_goal_2x8` A/B/C/D 각 5회다.
+
 ## 다음 실행
 
 ```bash

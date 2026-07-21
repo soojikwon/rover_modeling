@@ -58,7 +58,7 @@ SHORT_GOAL_5M = [
 
 TURN_GOAL_2X8 = [
     PhaseSpec("settle_stop", "stop"),
-    PhaseSpec("turn_goal_2x8", "trajectory", length=8.0, end_lateral_offset=2.0, yaw_delta=math.atan2(2.0, 8.0), goal_tolerance=0.55),
+    PhaseSpec("turn_goal_2x8", "trajectory", length=2.0, end_lateral_offset=8.0, yaw_delta=math.atan2(8.0, 2.0), goal_tolerance=0.55),
     PhaseSpec("stop_final", "stop"),
 ]
 
