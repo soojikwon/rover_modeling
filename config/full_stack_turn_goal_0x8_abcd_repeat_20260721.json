@@ -2,7 +2,7 @@
   "batch_id": "validation_20260721_turn_goal_0x8_abcd",
   "scenario": "turn_goal_0x8",
   "repeat": 5,
-  "domain_base": 220,
+  "domain_base": 60,
   "headless": true,
   "profile_task_id": 0,
   "profile_trajectory_type": "ackermann",

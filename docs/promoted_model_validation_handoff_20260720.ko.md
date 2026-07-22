@@ -209,14 +209,78 @@ A 조건 smoke run은 성공했다.
 - 정지 후 최종 yaw 오차: 약 0.0015rad
 - 다음 실행: `turn_goal_0x8` A/B/C/D 각 5회, 총 20회
 
+### turn_goal_0x8 4/20 중간 기록
+
+- repetition 1의 A/B/C/D 완료, 성공 4/4
+- 부분 요약: `runs/validation_20260721_turn_goal_0x8_abcd/summary.md`
+
+| 조건 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 21.567s | 0.5132m | 0.0029rad | 0.0823m | 0.0957rad/s |
+| B | 20.367s | 0.5160m | 0.0031rad | 0.0813m | 0.1072rad/s |
+| C | 25.217s | 0.5597m | 0.0152rad | 0.0382m | 0.0790rad/s |
+| D | 26.200s | 0.5638m | 0.0139rad | 0.0349m | 0.0825rad/s |
+
+조건별 1회이므로 판정은 보류한다. repetition 2부터 계속 실행 중이다.
+
+### turn_goal_0x8 12/20 중간 기록 및 재개 사고
+
+- 창 종료 뒤 이전 batch가 계속 실행 중인 상태에서 새 batch를 시작해 repetition 2의 ROS domain이 중복됐다.
+- repetition 2 B/C/D와 겹친 repetition 3 A를 `invalid`로 남기고 원시 run은 보존했다.
+- 두 batch와 해당 trial process group, 과거 timeout의 잔류 ROS group을 정리했다.
+- 동일 batch ID 파일 잠금과 Ctrl+C/예외 시 trial cleanup을 batch runner에 추가했다.
+- 단일 batch로 재실행한 뒤 유효 성공 12/12, invalid 4이며 이상 path efficiency는 재발하지 않았다.
+
+유효 3회 중앙값:
+
+| 조건 | 성공 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 3/3 | 21.567s | 0.5132m | 0.0079rad | 0.0829m | 0.0957rad/s |
+| B | 3/3 | 20.883s | 0.5160m | 0.0098rad | 0.0813m | 0.1027rad/s |
+| C | 3/3 | 25.217s | 0.5607m | 0.0138rad | 0.0377m | 0.0790rad/s |
+| D | 3/3 | 25.833s | 0.5562m | 0.0108rad | 0.0434m | 0.0805rad/s |
+
+repetition 4부터 계속 실행 중이며 최종 판정은 조건별 5회 완료 후 수행한다.
+
+### turn_goal_0x8 최종 결과
+
+- A/B/C/D 각 정상 완료 5회, 완료 표본 20개
+- 실제 목표 미도달 1회: D repetition 5 첫 실행
+- 인프라 무효 5회: 중복 batch 충돌 4회, ROS domain 233 범위 오류 1회
+- 최종 요약: `runs/validation_20260721_turn_goal_0x8_abcd/summary.md`
+- 전체 실행 이력: `runs/validation_20260721_turn_goal_0x8_abcd/progress.md`
+
+정상 완료 5회 중앙값:
+
+| 조건 | 완료 | 도착 sim time | 최종 위치 오차 | 최종 yaw 오차 | stop drift | 평균 abs yaw command |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 5/5 | 21.567s | 0.5132m | 0.0079rad | 0.0829m | 0.0960rad/s |
+| B | 5/5 | 20.883s | 0.5160m | 0.0098rad | 0.0813m | 0.1027rad/s |
+| C | 5/5 | 25.600s | 0.5607m | 0.0119rad | 0.0377m | 0.0799rad/s |
+| D | 5/5 완료, 1회 추가 실패 | 25.450s | 0.5570m | 0.0108rad | 0.0411m | 0.0825rad/s |
+
+판정:
+
+- B vs A: 도착 시간 -3.2%, 위치 오차 +0.5%, stop drift -1.9%로 promoted model 단독 교체는 비열화 없이 통과했다. yaw 오차는 +0.0019rad지만 절대값이 작다.
+- D vs C: 완료 run의 시간 -0.6%, 위치 오차 -0.7%, yaw 오차 -9%, stop drift +9%로 중앙값은 동등하다.
+- 다만 D는 첫 repetition 5에서 duration 종료 시 목표까지 0.666m 남아 tolerance 0.60m에 들어오지 못했다. 동일 조건 보충 실행은 성공했으므로 D의 실제 성공률은 5/6(83.3%)이다.
+- D vs A는 stop drift를 약 50% 줄이지만 도착 시간이 약 18% 증가하고 1회 미도달까지 있어 heading-aware 조합은 기본값 승격에서 제외한다.
+- promoted rover model 자체(B)는 대각선, short goal, `(2,8)`, `(0,8)` 네 시나리오에서 current planner 기준 비열화 gate를 통과했다. 다만 전체 모델 승격은 좌우 대칭·primitive·환경 변화 검증 전까지 보류한다.
+
+추가 하네스 조치:
+
+- CycloneDDS 기본 포트 계산을 고려해 이 batch의 domain 범위를 60–79로 변경했다.
+- batch runner는 `ROS_DOMAIN_ID`가 0–232 밖이면 시작 전에 실패시킨다.
+- trial runner는 profile process의 반환 코드뿐 아니라 `summary.json.reached_goal_sim_sec`를 확인해 실제 미도달을 실패로 기록한다.
+- lifecycle 명령은 ROS daemon 공유 상태를 피하도록 `--no-daemon`을 사용하고 실제 node state를 재확인한다.
+
 ## 다음 실행
 
-1. GPU 0 잔류 프로세스가 기준선인지 확인한다.
-2. `turn_goal_0x8` smoke에서 `spin_turn → ackermann → stop` 전환과 목표 도달을 확인한다.
-3. smoke 통과 후 A/B/C/D 각 5회 반복한다.
-4. 좌우 대칭 목표를 추가한다.
-5. 직진/정지, 좌우 원호, S자, 모드 전환 시나리오를 추가한다.
-6. 장애물 비용 항목을 구현한 뒤 corridor/docking/payload 환경으로 확대한다.
+1. `(2,-8)`, `(0,-8)` 좌우 대칭 목표를 추가한다.
+2. 직진/정지, 좌우 원호, S자, 반복 모드 전환 시나리오를 추가한다.
+3. 초기 자세·마찰·질량·payload 변화를 넣어 모델 민감도를 검증한다.
+4. 장애물 비용 항목을 구현한 뒤 corridor/docking 환경으로 확대한다.
+5. 위 gate 통과 후 실제 rover H0~H5 단계 시험으로 넘어간다.
 
 ## 알려진 주의사항
 

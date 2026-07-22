@@ -160,12 +160,50 @@ def lifecycle_set(node_name: str, transition: str, env: dict[str, str], timeout_
     else:
         node_names.append(f"/{node_name}")
     last_error = ""
+    acceptable_states = {
+        "configure": {"inactive", "active"},
+        "activate": {"active"},
+    }
     while time.monotonic() < deadline:
         for candidate in node_names:
-            result = run_command([ros2, "lifecycle", "set", candidate, transition], env, timeout=5.0)
+            result = run_command(
+                [
+                    ros2,
+                    "lifecycle",
+                    "set",
+                    "--no-daemon",
+                    "--spin-time",
+                    "2.0",
+                    candidate,
+                    transition,
+                ],
+                env,
+                timeout=8.0,
+            )
             if result.returncode == 0:
                 return True
             last_error = (result.stderr or result.stdout).strip()
+            state_result = run_command(
+                [
+                    ros2,
+                    "lifecycle",
+                    "get",
+                    "--no-daemon",
+                    "--spin-time",
+                    "2.0",
+                    candidate,
+                ],
+                env,
+                timeout=8.0,
+            )
+            if state_result.returncode == 0:
+                state = state_result.stdout.strip().split(maxsplit=1)[0].lower()
+                if state in acceptable_states.get(transition, set()):
+                    print(
+                        f"[run_full_stack] lifecycle {candidate} already {state}; "
+                        f"treating {transition} as complete"
+                    )
+                    return True
         time.sleep(1.0)
     if last_error:
         print(f"[run_full_stack] lifecycle {transition} failed for {node_name}: {last_error}")
@@ -417,6 +455,18 @@ def main() -> int:
         )
         profile_return = profile_proc.wait()
         manifest["profile_returncode"] = profile_return
+        reached_goal = False
+        if summary.exists():
+            try:
+                profile_summary = json.loads(summary.read_text(encoding="utf-8"))
+                reached_goal = profile_summary.get("reached_goal_sim_sec") is not None
+            except (json.JSONDecodeError, OSError):
+                reached_goal = False
+        manifest["reached_goal"] = reached_goal
+        if profile_return == 0 and not reached_goal:
+            print("[run_full_stack] profile finished without reaching the goal")
+            profile_return = 2
+        manifest["trial_returncode"] = profile_return
 
         evaluate_cmd = [
             sys.executable,

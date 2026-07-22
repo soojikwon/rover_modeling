@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import signal
@@ -47,6 +48,7 @@ def render_progress(progress: dict[str, Any]) -> str:
     successful = sum(record.get("status") == "completed" for record in records)
     failed = sum(record.get("status") == "failed" for record in records)
     timed_out = sum(record.get("status") == "timeout" for record in records)
+    invalid = sum(record.get("status") == "invalid" for record in records)
     lines = [
         f"# Full-stack batch progress: {progress['batch_id']}",
         "",
@@ -56,6 +58,7 @@ def render_progress(progress: dict[str, Any]) -> str:
         f"- Completed: `{successful}/{progress['total_trials']}`",
         f"- Failed: `{failed}`",
         f"- Timed out: `{timed_out}`",
+        f"- Invalidated infrastructure runs: `{invalid}`",
         "",
         "| repetition | variant | domain | status | wall sec | run directory |",
         "| ---: | --- | ---: | --- | ---: | --- |",
@@ -81,21 +84,31 @@ def find_run_dir(runs_dir: Path, scenario: str, variant_label: str, started_afte
     return None
 
 
+def terminate_trial(proc: subprocess.Popen[Any], cleanup_timeout_sec: float) -> None:
+    """Ask a trial to run its cleanup, then force-stop only as a fallback."""
+    if proc.poll() is not None:
+        return
+    proc.terminate()
+    try:
+        proc.wait(timeout=cleanup_timeout_sec)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
+
+
 def run_trial(command: list[str], timeout_sec: float, cleanup_timeout_sec: float = 60.0) -> int:
     """Run one trial and allow its signal handler to clean up child process groups."""
     proc = subprocess.Popen(command, start_new_session=True)
     try:
         return proc.wait(timeout=timeout_sec)
     except subprocess.TimeoutExpired:
-        proc.terminate()
-        try:
-            proc.wait(timeout=cleanup_timeout_sec)
-        except subprocess.TimeoutExpired:
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            proc.wait()
+        terminate_trial(proc, cleanup_timeout_sec)
+        raise
+    except BaseException:
+        terminate_trial(proc, cleanup_timeout_sec)
         raise
 
 
@@ -105,6 +118,14 @@ def main() -> int:
     batch_id = str(config["batch_id"])
     control_dir = args.runs_dir / batch_id
     control_dir.mkdir(parents=True, exist_ok=True)
+    lock_file = (control_dir / "batch.lock").open("w", encoding="utf-8")
+    try:
+        fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"[validation_batch] another process already owns batch {batch_id}")
+        return 2
+    lock_file.write(f"pid={os.getpid()} started_at={utc_now()}\n")
+    lock_file.flush()
     progress_path = control_dir / "progress.json"
     progress_md_path = control_dir / "progress.md"
 
@@ -133,6 +154,10 @@ def main() -> int:
     for repetition in range(1, repeat + 1):
         for variant in variants:
             domain_id = int(config.get("domain_base", 110)) + trial_index
+            if not 0 <= domain_id <= 232:
+                raise SystemExit(
+                    f"ROS_DOMAIN_ID {domain_id} is outside the CycloneDDS-safe range 0..232"
+                )
             trial_index += 1
             variant_name = str(variant["label"])
             key = (repetition, variant_name)
