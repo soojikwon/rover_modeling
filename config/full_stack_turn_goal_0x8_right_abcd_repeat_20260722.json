@@ -1,0 +1,35 @@
+{
+  "batch_id": "validation_20260722_turn_goal_0x8_right_abcd",
+  "scenario": "turn_goal_0x8_right",
+  "repeat": 5,
+  "domain_base": 100,
+  "headless": true,
+  "profile_task_id": 0,
+  "profile_trajectory_type": "ackermann",
+  "variants": [
+    {
+      "label": "A_current_current_planner",
+      "model_profile": "current",
+      "local_predict_time": 2.0,
+      "local_heading_cost_gain": 0.0
+    },
+    {
+      "label": "B_promoted_current_planner",
+      "model_profile": "straight_stop_ackermann_spin_transition_characterized",
+      "local_predict_time": 2.0,
+      "local_heading_cost_gain": 0.0
+    },
+    {
+      "label": "C_current_heading_aware",
+      "model_profile": "current",
+      "local_predict_time": 3.0,
+      "local_heading_cost_gain": 2.0
+    },
+    {
+      "label": "D_promoted_heading_aware",
+      "model_profile": "straight_stop_ackermann_spin_transition_characterized",
+      "local_predict_time": 3.0,
+      "local_heading_cost_gain": 2.0
+    }
+  ]
+}

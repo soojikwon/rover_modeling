@@ -229,7 +229,14 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--scenario",
-        choices=["short_goal_5m", "diagonal_goal_10m", "turn_goal_2x8", "turn_goal_0x8"],
+        choices=[
+            "short_goal_5m",
+            "diagonal_goal_10m",
+            "turn_goal_2x8",
+            "turn_goal_0x8",
+            "turn_goal_2x8_right",
+            "turn_goal_0x8_right",
+        ],
         default="diagonal_goal_10m",
     )
     parser.add_argument("--local-predict-time", type=float, required=True)

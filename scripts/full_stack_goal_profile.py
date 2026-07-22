@@ -108,6 +108,26 @@ SCENARIOS = {
         yaw_goal_tolerance=0.35,
         points=64,
     ),
+    "turn_goal_2x8_right": GoalSpec(
+        label="turn_goal_2x8_right",
+        forward_m=2.0,
+        lateral_m=-8.0,
+        yaw_delta=math.atan2(-8.0, 2.0),
+        duration=28.0,
+        xy_goal_tolerance=0.55,
+        yaw_goal_tolerance=0.30,
+        points=64,
+    ),
+    "turn_goal_0x8_right": GoalSpec(
+        label="turn_goal_0x8_right",
+        forward_m=0.0,
+        lateral_m=-8.0,
+        yaw_delta=-math.pi / 2.0,
+        duration=32.0,
+        xy_goal_tolerance=0.60,
+        yaw_goal_tolerance=0.35,
+        points=64,
+    ),
 }
 
 

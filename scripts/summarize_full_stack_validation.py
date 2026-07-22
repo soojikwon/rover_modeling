@@ -56,7 +56,11 @@ def summarize(values: list[float]) -> dict[str, float | int | None]:
 
 
 def load_trial(record: dict[str, Any]) -> dict[str, Any] | None:
-    if record.get("status") != "completed" or not record.get("run_dir"):
+    # A profile that ran to completion but did not reach its goal is recorded by
+    # the batch runner as ``failed``.  Keep those performance results in the
+    # denominator; infrastructure failures are still excluded because they do
+    # not produce both result files below.
+    if record.get("status") not in {"completed", "failed"} or not record.get("run_dir"):
         return None
     run_dir = Path(record["run_dir"])
     summary_path = run_dir / "summary.json"

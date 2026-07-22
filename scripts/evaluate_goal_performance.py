@@ -68,6 +68,18 @@ TURN_GOAL_0X8 = [
     PhaseSpec("stop_final", "stop"),
 ]
 
+TURN_GOAL_2X8_RIGHT = [
+    PhaseSpec("settle_stop", "stop"),
+    PhaseSpec("turn_goal_2x8_right", "trajectory", length=2.0, end_lateral_offset=-8.0, yaw_delta=math.atan2(-8.0, 2.0), goal_tolerance=0.55),
+    PhaseSpec("stop_final", "stop"),
+]
+
+TURN_GOAL_0X8_RIGHT = [
+    PhaseSpec("settle_stop", "stop"),
+    PhaseSpec("turn_goal_0x8_right", "trajectory", length=0.0, end_lateral_offset=-8.0, yaw_delta=-math.pi / 2.0, goal_tolerance=0.60),
+    PhaseSpec("stop_final", "stop"),
+]
+
 
 def parse_float(value: str | None) -> float | None:
     if value is None or value == "":
@@ -171,6 +183,10 @@ def phase_specs_for(scenario: str, groups: list[tuple[str, list[dict[str, Any]]]
         specs = TURN_GOAL_2X8
     elif scenario == "turn_goal_0x8":
         specs = TURN_GOAL_0X8
+    elif scenario == "turn_goal_2x8_right":
+        specs = TURN_GOAL_2X8_RIGHT
+    elif scenario == "turn_goal_0x8_right":
+        specs = TURN_GOAL_0X8_RIGHT
     else:
         # The simple scenario is configured from CLI in the profile script. For
         # post-hoc evaluation, infer the common defaults.
@@ -385,6 +401,8 @@ def parse_args() -> argparse.Namespace:
             "diagonal_goal_10m",
             "turn_goal_2x8",
             "turn_goal_0x8",
+            "turn_goal_2x8_right",
+            "turn_goal_0x8_right",
         ],
     )
     parser.add_argument("--out-json", required=True, type=Path)

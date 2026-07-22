@@ -276,11 +276,78 @@ repetition 4부터 계속 실행 중이며 최종 판정은 조건별 5회 완�
 
 ## 다음 실행
 
-1. `(2,-8)`, `(0,-8)` 좌우 대칭 목표를 추가한다.
-2. 직진/정지, 좌우 원호, S자, 반복 모드 전환 시나리오를 추가한다.
-3. 초기 자세·마찰·질량·payload 변화를 넣어 모델 민감도를 검증한다.
-4. 장애물 비용 항목을 구현한 뒤 corridor/docking 환경으로 확대한다.
-5. 위 gate 통과 후 실제 rover H0~H5 단계 시험으로 넘어간다.
+### 2026-07-22 좌우 대칭 검증 착수
+
+- `turn_goal_2x8_right`: local `(2,-8)`, 목표 yaw 약 -76도, tolerance 0.55m
+- `turn_goal_0x8_right`: local `(0,-8)`, 목표 yaw -90도, tolerance 0.60m
+- 두 시나리오를 profile, evaluator, full-stack runner에 추가했다.
+- 반복 설정은 각각 A/B/C/D 5회이며 ROS domain 80–99, 100–119를 사용한다.
+- 정적 검증에서 목표 좌표·yaw·tolerance와 domain 범위를 확인했다.
+- 다음 실행은 `turn_goal_2x8_right` A smoke다.
+
+#### turn_goal_2x8_right A smoke 실패
+
+- run: `runs/20260722_020703_full_stack_turn_goal_2x8_right_validation_20260722_turn_goal_2x8_right_A_smoke`
+- spin은 목표 yaw 약 -76도까지 정상 수행했고 mode도 Ackermann으로 전환됐다.
+- Ackermann 구간에서 planner target velocity는 약 0.09m/s였지만 controller command는 약 0.04m/s, 실제 odom 속도는 약 -0.01m/s로 고정됐다.
+- 로봇이 목표 방향의 반대로 약 0.25m 밀려 최종 위치 오차 8.49m, 목표 미도달로 종료됐다.
+- negative spin 뒤 실제 속도가 음수인 상태에서 PI가 `current_speed + max_accel * dt`를 매 tick 다시 계산하여 command가 정체되는 폐루프 trap으로 보인다.
+- 반복 배치는 보류하고 promoted B smoke로 모델 profile과 무관한 공통 controller 문제인지 확인한다.
+
+#### turn_goal_2x8_right B smoke 성공
+
+- run: `runs/20260722_021541_full_stack_turn_goal_2x8_right_validation_20260722_turn_goal_2x8_right_B_smoke`
+- promoted model만 적용한 B는 동일 planner/경로에서 21.083초에 목표 도달했다.
+- A는 Ackermann 구간 실제 속도 중앙값이 약 -0.010m/s로 고정됐지만, B는 초기 음수 과도 이후 약 0.60m/s까지 회복했다.
+- smoke만 보면 promoted transition model의 효과처럼 보였으나, 이 가설은 아래 5회 반복 결과에서 지지되지 않았다.
+- A 실패도 성능 결과로 유지하며 A/B/C/D 각 5회 반복을 진행했다.
+
+#### turn_goal_2x8_right 20/20 최종 결과
+
+- 완료: 2026-07-22, GPU 0
+- 실제 목표 도달: 9/20(45%); 인프라 무효 시험은 없었다.
+- 최종 요약: `runs/validation_20260722_turn_goal_2x8_right_abcd/summary.md`
+- 원시 집계: `runs/validation_20260722_turn_goal_2x8_right_abcd/summary.json`
+- 전체 실행 이력: `runs/validation_20260722_turn_goal_2x8_right_abcd/progress.json`
+- 집계기가 실제 미도달 run도 유효 분모에 포함하도록 수정되었다. 결과 파일이 없는 인프라 실패는 계속 제외한다.
+
+| 조건 | 성공 | 성공률 | 성공 run 도착 sim time 중앙값 | 성공 run 최종 위치 오차 중앙값 |
+| --- | ---: | ---: | ---: | ---: |
+| A current/current planner | 2/5 | 40% | 20.467s | 0.4628m |
+| B promoted/current planner | 2/5 | 40% | 20.850s | 0.4604m |
+| C current/heading-aware | 4/5 | 80% | 22.750s | 0.5136m |
+| D promoted/heading-aware | 1/5 | 20% | 21.817s | 0.5119m |
+
+판정:
+
+- A와 B가 모두 2/5로, promoted model 단독 교체가 우회전 실패를 해소한다는 증거가 없다.
+- C는 4/5로 가장 높았지만 D는 1/5이므로 heading-aware planner와 promoted model의 조합도 안정적이지 않다.
+- 성공 run은 최종 오차 약 0.46~0.51m, path efficiency 약 1.06으로 정상 주행한다. 실패 run은 최종 오차 약 8.46~8.52m로 회전 뒤 거의 전진하지 못한다.
+- 실패 때에도 spin과 Ackermann mode 전환은 수행된다. negative spin 직후 실제 종방향 속도가 음수인 상태에서 `current_speed + acceleration * dt` 기반 command가 약 0.04m/s, 실제 속도가 약 -0.01m/s 부근에 머무는 전환 trap이 반복된다.
+- 결과가 성공/정체의 두 상태로 갈리고 동일 조건의 반복에서도 바뀌므로, 현재 우회전 gate는 **실패**다. 모델 승격 판정은 보류하고 실기 시험 전 이 전환 문제를 해결해야 한다.
+- 다음 검증은 더 큰 -90도 회전 `(0,-8)`의 A/B smoke로 동일 현상의 재현 범위를 확인하되, 원인 수정 전 20회 전체 batch는 시작하지 않는다.
+
+#### turn_goal_0x8_right A/B smoke
+
+- 실행: 2026-07-22, GPU 0, ROS domain 120/121
+- A run: `runs/20260722_041245_full_stack_turn_goal_0x8_right_validation_20260722_turn_goal_0x8_right_A_smoke`
+- B run: `runs/20260722_042451_full_stack_turn_goal_0x8_right_validation_20260722_turn_goal_0x8_right_B_smoke`
+
+| 조건 | 결과 | 목표 도달 sim time | 정지 후 위치 오차 | 정지 후 yaw 오차 |
+| --- | ---: | ---: | ---: | ---: |
+| A current/current planner | 성공 | 22.033s | 0.5163m | 0.0039rad |
+| B promoted/current planner | 성공 | 20.467s | 0.5089m | 0.0076rad |
+
+- 두 smoke 모두 `spin_turn → ackermann → stop` 전환과 목표 도달에 성공해 `(2,-8)`의 정체가 이번 단발 시험에서는 재현되지 않았다.
+- 그러나 `(2,-8)`에서는 같은 조건의 smoke 성공 뒤 5회 반복 성공률이 40%까지 떨어졌다. 따라서 A/B 각 1회의 성공을 안정성 통과로 해석하지 않는다.
+- `(0,-8)` 20회 batch 설정은 준비되어 있지만, 현재는 실행을 보류한다. 다음 우선순위는 negative spin→Ackermann 종방향 command 전환 로직을 수정하고 `(2,-8)`를 회귀 gate로 재실행하는 것이다.
+
+1. negative spin→Ackermann 종방향 command 전환 로직을 수정하고 단위/폐루프 회귀 시험을 추가한다.
+2. `(2,-8)` A/B 우선 반복 후 A/B/C/D 5회 gate를 재실행한다.
+3. gate 통과 뒤 준비된 `(0,-8)` A/B/C/D 5회 batch를 실행한다.
+4. 직진/정지, 좌우 원호, S자, 반복 모드 전환 시나리오를 추가한다.
+5. 초기 자세·마찰·질량·payload 변화와 장애물 corridor/docking 환경으로 확대한다.
+6. 위 gate 통과 후 실제 rover H0~H5 단계 시험으로 넘어간다.
 
 ## 알려진 주의사항
 
